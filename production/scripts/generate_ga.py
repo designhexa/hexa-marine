@@ -35,7 +35,7 @@ def hb(u):
     if u <= 0.64:
         return h
     t = (u - 0.64) / 0.36
-    return max(0.03, h * (1 - t ** 1.8) ** 0.7)
+    return max(0.12, h * (1 - t ** 2.1) ** 0.62)
 
 def keel_z(u):
     z = 0.0
@@ -75,7 +75,7 @@ def half_width_at(x, z):
             return y0 + (y1 - y0) * (z - z0) / (z1 - z0)
     return r[-1][0]
 
-N_ST = 26
+N_ST = 44
 stations = []
 for i in range(N_ST):
     u = i / (N_ST - 1)

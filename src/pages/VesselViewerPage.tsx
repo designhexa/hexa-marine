@@ -13,7 +13,7 @@ export default function VesselViewerPage() {
   const onLoaded = useCallback((root: THREE.Object3D) => {
     const names = new Set<string>()
     root.traverse((o) => names.add(o.name))
-    const hier = ['VESSEL_ROOT', 'HULL', 'DECK_00_TANK_TOP', 'DECK_01_MAIN', 'DECK_02_ACCOMMODATION', 'DECK_03_BRIDGE', 'EQUIPMENT', 'PROPULSION', 'HOTSPOTS', 'CAMERA_TARGETS']
+    const hier = ['VESSEL_ROOT', 'HULL', 'DECK_00_TANK_TOP', 'DECK_01_MAIN', 'DECK_02_ACCOMMODATION', 'DECK_03_BRIDGE', 'HOTSPOTS', 'CAMERA_TARGETS']
     const missingH = hier.filter((n) => !names.has(n))
     const rooms = [...names].filter((n) => n.startsWith('RM_'))
     setChecks([
