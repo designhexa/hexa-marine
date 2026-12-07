@@ -1,0 +1,991 @@
+{
+ "meta": {
+  "vessel": "HEXA Voyager",
+  "type": "Anchor Handling Tug Supply",
+  "yearBuilt": 2018,
+  "disclaimer": "DEMONSTRATION DATA - dummy General Arrangement for website visualisation only. Not a valid engineering document.",
+  "units": "m",
+  "frameSpacing": 0.65,
+  "frames": 100
+ },
+ "coordinateSystem": {
+  "blender": "X bow(+)/stern(-), Y port(+)/starboard(-), Z up; origin at midship, centreline, baseline",
+  "gltfExport": "Blender Z-up -> glTF Y-up: (x, y, z)_blender = (x, -z, y)_gltf; i.e. Three.js X = bow, Y = up, Z = starboard (+)",
+  "threejs": "X bow(+), Y up, Z starboard(+). Position[b] -> three = [x, z, -y]"
+ },
+ "dimensions": {
+  "loa": 65.0,
+  "breadth": 16.0,
+  "depth": 6.5,
+  "draft": 5.0,
+  "waterlineZ": 5.0,
+  "wheelhouseTop": 15.3,
+  "mastTop": 21.8,
+  "bulwarkHeight": 1.2
+ },
+ "deckElevations": {
+  "DECK_00_TANK_TOP": 1.4,
+  "DECK_01_MAIN": 6.5,
+  "DECK_02_ACCOMMODATION": 9.5,
+  "DECK_03_BRIDGE": 12.5
+ },
+ "rooms": [
+  {
+   "id": "RM_ENGINE_ROOM",
+   "name": "Engine Room",
+   "deck": "DECK_00_TANK_TOP",
+   "category": "machinery",
+   "x": [
+    -8,
+    12
+   ],
+   "y": [
+    -6.6,
+    6.6
+   ],
+   "z0": 1.4,
+   "height": 5.1,
+   "centre": [
+    2.0,
+    0.0,
+    2.6
+   ],
+   "size": [
+    20,
+    13.2
+   ],
+   "function": "Main engines, gensets and auxiliary machinery"
+  },
+  {
+   "id": "RM_STEERING_GEAR",
+   "name": "Steering Gear Room",
+   "deck": "DECK_00_TANK_TOP",
+   "category": "machinery",
+   "x": [
+    -29,
+    -22
+   ],
+   "y": [
+    -4.0,
+    4.0
+   ],
+   "z0": 1.4,
+   "height": 5.1,
+   "centre": [
+    -25.5,
+    0.0,
+    2.6
+   ],
+   "size": [
+    7,
+    8.0
+   ],
+   "function": "Rudder steering gear"
+  },
+  {
+   "id": "RM_FW_TANK",
+   "name": "Fresh Water Tank",
+   "deck": "DECK_00_TANK_TOP",
+   "category": "tank",
+   "x": [
+    -22,
+    -8
+   ],
+   "y": [
+    -5.5,
+    5.5
+   ],
+   "z0": 1.4,
+   "height": 5.1,
+   "centre": [
+    -15.0,
+    0.0,
+    2.6
+   ],
+   "size": [
+    14,
+    11.0
+   ],
+   "function": "Fresh water storage"
+  },
+  {
+   "id": "RM_FO_TANK_PS",
+   "name": "Fuel Oil Tank (Port)",
+   "deck": "DECK_00_TANK_TOP",
+   "category": "tank",
+   "x": [
+    12,
+    20
+   ],
+   "y": [
+    0.2,
+    5.4
+   ],
+   "z0": 1.4,
+   "height": 5.1,
+   "centre": [
+    16.0,
+    2.8,
+    2.6
+   ],
+   "size": [
+    8,
+    5.2
+   ],
+   "function": "Marine gas oil storage"
+  },
+  {
+   "id": "RM_FO_TANK_SB",
+   "name": "Fuel Oil Tank (Stbd)",
+   "deck": "DECK_00_TANK_TOP",
+   "category": "tank",
+   "x": [
+    12,
+    20
+   ],
+   "y": [
+    -5.4,
+    -0.2
+   ],
+   "z0": 1.4,
+   "height": 5.1,
+   "centre": [
+    16.0,
+    -2.8,
+    2.6
+   ],
+   "size": [
+    8,
+    5.2
+   ],
+   "function": "Marine gas oil storage"
+  },
+  {
+   "id": "RM_BOW_THRUSTER",
+   "name": "Bow Thruster Room",
+   "deck": "DECK_00_TANK_TOP",
+   "category": "machinery",
+   "x": [
+    20,
+    23.0
+   ],
+   "y": [
+    -3.8,
+    3.8
+   ],
+   "z0": 1.4,
+   "height": 5.1,
+   "centre": [
+    21.5,
+    0.0,
+    2.6
+   ],
+   "size": [
+    3.0,
+    7.6
+   ],
+   "function": "Tunnel thruster machinery"
+  },
+  {
+   "id": "RM_CHAIN_LOCKER",
+   "name": "Chain Locker",
+   "deck": "DECK_00_TANK_TOP",
+   "category": "storage",
+   "x": [
+    23.2,
+    25.6
+   ],
+   "y": [
+    -1.6,
+    1.6
+   ],
+   "z0": 1.4,
+   "height": 5.1,
+   "centre": [
+    24.4,
+    0.0,
+    2.6
+   ],
+   "size": [
+    2.4,
+    3.2
+   ],
+   "function": "Anchor chain stowage"
+  },
+  {
+   "id": "RM_GALLEY",
+   "name": "Galley",
+   "deck": "DECK_01_MAIN",
+   "category": "accommodation",
+   "x": [
+    4,
+    11
+   ],
+   "y": [
+    -5.6,
+    -0.9
+   ],
+   "z0": 6.5,
+   "height": 3.0,
+   "centre": [
+    7.5,
+    -3.25,
+    7.7
+   ],
+   "size": [
+    7,
+    4.7
+   ],
+   "function": "Food preparation"
+  },
+  {
+   "id": "RM_MESS",
+   "name": "Mess Room",
+   "deck": "DECK_01_MAIN",
+   "category": "accommodation",
+   "x": [
+    11,
+    20
+   ],
+   "y": [
+    -5.6,
+    -0.9
+   ],
+   "z0": 6.5,
+   "height": 3.0,
+   "centre": [
+    15.5,
+    -3.25,
+    7.7
+   ],
+   "size": [
+    9,
+    4.7
+   ],
+   "function": "Crew dining and recreation"
+  },
+  {
+   "id": "RM_STORE",
+   "name": "Provision Store",
+   "deck": "DECK_01_MAIN",
+   "category": "storage",
+   "x": [
+    4,
+    9
+   ],
+   "y": [
+    0.9,
+    5.6
+   ],
+   "z0": 6.5,
+   "height": 3.0,
+   "centre": [
+    6.5,
+    3.25,
+    7.7
+   ],
+   "size": [
+    5,
+    4.7
+   ],
+   "function": "Dry and cold provisions"
+  },
+  {
+   "id": "RM_LAUNDRY",
+   "name": "Laundry",
+   "deck": "DECK_01_MAIN",
+   "category": "service",
+   "x": [
+    9,
+    13
+   ],
+   "y": [
+    0.9,
+    5.6
+   ],
+   "z0": 6.5,
+   "height": 3.0,
+   "centre": [
+    11.0,
+    3.25,
+    7.7
+   ],
+   "size": [
+    4,
+    4.7
+   ],
+   "function": "Laundry and drying room"
+  },
+  {
+   "id": "RM_CREW_CABIN_01",
+   "name": "Crew Cabin 01",
+   "deck": "DECK_01_MAIN",
+   "category": "accommodation",
+   "x": [
+    13,
+    16.5
+   ],
+   "y": [
+    0.9,
+    5.6
+   ],
+   "z0": 6.5,
+   "height": 3.0,
+   "centre": [
+    14.75,
+    3.25,
+    7.7
+   ],
+   "size": [
+    3.5,
+    4.7
+   ],
+   "function": "Two-person crew cabin"
+  },
+  {
+   "id": "RM_CREW_CABIN_02",
+   "name": "Crew Cabin 02",
+   "deck": "DECK_01_MAIN",
+   "category": "accommodation",
+   "x": [
+    16.5,
+    20
+   ],
+   "y": [
+    0.9,
+    5.6
+   ],
+   "z0": 6.5,
+   "height": 3.0,
+   "centre": [
+    18.25,
+    3.25,
+    7.7
+   ],
+   "size": [
+    3.5,
+    4.7
+   ],
+   "function": "Two-person crew cabin"
+  },
+  {
+   "id": "RM_CORRIDOR_D01",
+   "name": "Main Deck Corridor",
+   "deck": "DECK_01_MAIN",
+   "category": "circulation",
+   "x": [
+    4,
+    20
+   ],
+   "y": [
+    -0.9,
+    0.9
+   ],
+   "z0": 6.5,
+   "height": 3.0,
+   "centre": [
+    12.0,
+    0.0,
+    7.7
+   ],
+   "size": [
+    16,
+    1.8
+   ],
+   "function": "Internal passage and stair access"
+  },
+  {
+   "id": "RM_CREW_CABIN_03",
+   "name": "Crew Cabin 03",
+   "deck": "DECK_02_ACCOMMODATION",
+   "category": "accommodation",
+   "x": [
+    5,
+    9
+   ],
+   "y": [
+    -5.0,
+    -0.9
+   ],
+   "z0": 9.5,
+   "height": 3.0,
+   "centre": [
+    7.0,
+    -2.95,
+    10.7
+   ],
+   "size": [
+    4,
+    4.1
+   ],
+   "function": "Two-person crew cabin"
+  },
+  {
+   "id": "RM_CREW_CABIN_04",
+   "name": "Crew Cabin 04",
+   "deck": "DECK_02_ACCOMMODATION",
+   "category": "accommodation",
+   "x": [
+    9,
+    13
+   ],
+   "y": [
+    -5.0,
+    -0.9
+   ],
+   "z0": 9.5,
+   "height": 3.0,
+   "centre": [
+    11.0,
+    -2.95,
+    10.7
+   ],
+   "size": [
+    4,
+    4.1
+   ],
+   "function": "Two-person crew cabin"
+  },
+  {
+   "id": "RM_CREW_CABIN_05",
+   "name": "Crew Cabin 05",
+   "deck": "DECK_02_ACCOMMODATION",
+   "category": "accommodation",
+   "x": [
+    5,
+    9
+   ],
+   "y": [
+    0.9,
+    5.0
+   ],
+   "z0": 9.5,
+   "height": 3.0,
+   "centre": [
+    7.0,
+    2.95,
+    10.7
+   ],
+   "size": [
+    4,
+    4.1
+   ],
+   "function": "Two-person crew cabin"
+  },
+  {
+   "id": "RM_CREW_CABIN_06",
+   "name": "Crew Cabin 06",
+   "deck": "DECK_02_ACCOMMODATION",
+   "category": "accommodation",
+   "x": [
+    9,
+    13
+   ],
+   "y": [
+    0.9,
+    5.0
+   ],
+   "z0": 9.5,
+   "height": 3.0,
+   "centre": [
+    11.0,
+    2.95,
+    10.7
+   ],
+   "size": [
+    4,
+    4.1
+   ],
+   "function": "Two-person crew cabin"
+  },
+  {
+   "id": "RM_CAPTAIN_CABIN",
+   "name": "Master's Cabin",
+   "deck": "DECK_02_ACCOMMODATION",
+   "category": "accommodation",
+   "x": [
+    13,
+    19
+   ],
+   "y": [
+    -5.0,
+    -0.9
+   ],
+   "z0": 9.5,
+   "height": 3.0,
+   "centre": [
+    16.0,
+    -2.95,
+    10.7
+   ],
+   "size": [
+    6,
+    4.1
+   ],
+   "function": "Master's cabin and day room"
+  },
+  {
+   "id": "RM_CHIEF_ENG_CABIN",
+   "name": "Chief Engineer's Cabin",
+   "deck": "DECK_02_ACCOMMODATION",
+   "category": "accommodation",
+   "x": [
+    13,
+    19
+   ],
+   "y": [
+    0.9,
+    5.0
+   ],
+   "z0": 9.5,
+   "height": 3.0,
+   "centre": [
+    16.0,
+    2.95,
+    10.7
+   ],
+   "size": [
+    6,
+    4.1
+   ],
+   "function": "Chief engineer's cabin"
+  },
+  {
+   "id": "RM_CORRIDOR_D02",
+   "name": "Accommodation Corridor",
+   "deck": "DECK_02_ACCOMMODATION",
+   "category": "circulation",
+   "x": [
+    5,
+    19
+   ],
+   "y": [
+    -0.9,
+    0.9
+   ],
+   "z0": 9.5,
+   "height": 3.0,
+   "centre": [
+    12.0,
+    0.0,
+    10.7
+   ],
+   "size": [
+    14,
+    1.8
+   ],
+   "function": "Internal passage"
+  },
+  {
+   "id": "RM_WHEELHOUSE",
+   "name": "Wheelhouse",
+   "deck": "DECK_03_BRIDGE",
+   "category": "navigation",
+   "x": [
+    11,
+    18
+   ],
+   "y": [
+    -4.8,
+    4.8
+   ],
+   "z0": 12.5,
+   "height": 2.8,
+   "centre": [
+    14.5,
+    0.0,
+    13.7
+   ],
+   "size": [
+    7,
+    9.6
+   ],
+   "function": "Navigation and vessel control"
+  },
+  {
+   "id": "RM_CHART_ROOM",
+   "name": "Chart & Radio Room",
+   "deck": "DECK_03_BRIDGE",
+   "category": "navigation",
+   "x": [
+    8,
+    11
+   ],
+   "y": [
+    -4.8,
+    4.8
+   ],
+   "z0": 12.5,
+   "height": 2.8,
+   "centre": [
+    9.5,
+    0.0,
+    13.7
+   ],
+   "size": [
+    3,
+    9.6
+   ],
+   "function": "Charts, radio and electronics"
+  }
+ ],
+ "equipment": [
+  {
+   "id": "EQ_TOWING_WINCH",
+   "name": "Towing Winch",
+   "kind": "winch",
+   "deck": "DECK_01_MAIN",
+   "position": [
+    0.0,
+    0.0,
+    6.5
+   ],
+   "size": [
+    4.0,
+    5.0,
+    2.0
+   ],
+   "function": "Main towing drum, 150 t dummy rating"
+  },
+  {
+   "id": "EQ_ANCHOR_WINCH_PS",
+   "name": "Anchor Handling Winch (Port)",
+   "kind": "winch",
+   "deck": "DECK_01_MAIN",
+   "position": [
+    3.0,
+    4.2,
+    6.5
+   ],
+   "size": [
+    2.5,
+    2.2,
+    1.6
+   ],
+   "function": "Anchor handling drum"
+  },
+  {
+   "id": "EQ_ANCHOR_WINCH_SB",
+   "name": "Anchor Handling Winch (Stbd)",
+   "kind": "winch",
+   "deck": "DECK_01_MAIN",
+   "position": [
+    3.0,
+    -4.2,
+    6.5
+   ],
+   "size": [
+    2.5,
+    2.2,
+    1.6
+   ],
+   "function": "Anchor handling drum"
+  },
+  {
+   "id": "EQ_STERN_ROLLER",
+   "name": "Stern Roller",
+   "kind": "roller",
+   "deck": "DECK_01_MAIN",
+   "position": [
+    -32.0,
+    0.0,
+    6.3
+   ],
+   "size": [
+    1.8,
+    6.0,
+    1.8
+   ],
+   "function": "Anchor and wire stern roller"
+  },
+  {
+   "id": "EQ_SHARK_JAWS",
+   "name": "Shark Jaws",
+   "kind": "fitting",
+   "deck": "DECK_01_MAIN",
+   "position": [
+    -21.5,
+    0.0,
+    6.5
+   ],
+   "size": [
+    1.2,
+    2.4,
+    1.0
+   ],
+   "function": "Chain stopper / towing pins"
+  },
+  {
+   "id": "EQ_TOWING_PINS",
+   "name": "Towing Pins",
+   "kind": "fitting",
+   "deck": "DECK_01_MAIN",
+   "position": [
+    -12.0,
+    0.0,
+    6.5
+   ],
+   "size": [
+    0.6,
+    3.6,
+    1.2
+   ],
+   "function": "Retractable towing pins"
+  },
+  {
+   "id": "EQ_CRANE",
+   "name": "Knuckle-Boom Crane",
+   "kind": "crane",
+   "deck": "DECK_01_MAIN",
+   "position": [
+    2.0,
+    -6.3,
+    6.5
+   ],
+   "size": [
+    1.6,
+    1.6,
+    1.0
+   ],
+   "function": "Deck crane, 5 t dummy rating",
+   "boom": 9.0
+  },
+  {
+   "id": "EQ_WINDLASS",
+   "name": "Windlass",
+   "kind": "winch",
+   "deck": "DECK_01_MAIN",
+   "position": [
+    23.0,
+    0.0,
+    6.5
+   ],
+   "size": [
+    2.4,
+    3.2,
+    1.2
+   ],
+   "function": "Anchor windlass on forecastle"
+  },
+  {
+   "id": "EQ_FUNNEL",
+   "name": "Funnel",
+   "kind": "funnel",
+   "deck": "DECK_03_BRIDGE",
+   "position": [
+    6.0,
+    0.0,
+    12.5
+   ],
+   "size": [
+    2.4,
+    3.6,
+    4.2
+   ],
+   "function": "Engine exhaust casing"
+  },
+  {
+   "id": "EQ_NAV_MAST",
+   "name": "Navigation Mast",
+   "kind": "mast",
+   "deck": "DECK_03_BRIDGE",
+   "position": [
+    14.0,
+    0.0,
+    15.3
+   ],
+   "size": [
+    0.5,
+    0.5,
+    6.5
+   ],
+   "function": "Radar, antennas and masthead light"
+  },
+  {
+   "id": "EQ_LIFEBOAT_PS",
+   "name": "Lifeboat (Port)",
+   "kind": "lifeboat",
+   "deck": "DECK_02_ACCOMMODATION",
+   "position": [
+    14.0,
+    6.2,
+    9.5
+   ],
+   "size": [
+    6.0,
+    2.0,
+    2.0
+   ],
+   "function": "Enclosed lifeboat on davit"
+  },
+  {
+   "id": "EQ_LIFEBOAT_SB",
+   "name": "Lifeboat (Stbd)",
+   "kind": "lifeboat",
+   "deck": "DECK_02_ACCOMMODATION",
+   "position": [
+    14.0,
+    -6.2,
+    9.5
+   ],
+   "size": [
+    6.0,
+    2.0,
+    2.0
+   ],
+   "function": "Enclosed lifeboat on davit"
+  },
+  {
+   "id": "EQ_PROP_PS",
+   "name": "Propeller + Nozzle (Port)",
+   "kind": "propeller",
+   "deck": "DECK_00_TANK_TOP",
+   "position": [
+    -31.0,
+    4.6,
+    1.4
+   ],
+   "size": [
+    3.2,
+    3.2,
+    3.2
+   ],
+   "function": "Controllable pitch propeller"
+  },
+  {
+   "id": "EQ_PROP_SB",
+   "name": "Propeller + Nozzle (Stbd)",
+   "kind": "propeller",
+   "deck": "DECK_00_TANK_TOP",
+   "position": [
+    -31.0,
+    -4.6,
+    1.4
+   ],
+   "size": [
+    3.2,
+    3.2,
+    3.2
+   ],
+   "function": "Controllable pitch propeller"
+  },
+  {
+   "id": "EQ_RUDDER_PS",
+   "name": "Rudder (Port)",
+   "kind": "rudder",
+   "deck": "DECK_00_TANK_TOP",
+   "position": [
+    -33.1,
+    4.6,
+    1.4
+   ],
+   "size": [
+    1.6,
+    0.3,
+    3.2
+   ],
+   "function": "Flap rudder"
+  },
+  {
+   "id": "EQ_RUDDER_SB",
+   "name": "Rudder (Stbd)",
+   "kind": "rudder",
+   "deck": "DECK_00_TANK_TOP",
+   "position": [
+    -33.1,
+    -4.6,
+    1.4
+   ],
+   "size": [
+    1.6,
+    0.3,
+    3.2
+   ],
+   "function": "Flap rudder"
+  },
+  {
+   "id": "EQ_MAIN_ENGINE_PS",
+   "name": "Main Engine (Port)",
+   "kind": "engine",
+   "deck": "DECK_00_TANK_TOP",
+   "position": [
+    -1.0,
+    3.0,
+    1.4
+   ],
+   "size": [
+    5.5,
+    1.8,
+    2.6
+   ],
+   "function": "Medium-speed diesel, dummy 2,400 kW"
+  },
+  {
+   "id": "EQ_MAIN_ENGINE_SB",
+   "name": "Main Engine (Stbd)",
+   "kind": "engine",
+   "deck": "DECK_00_TANK_TOP",
+   "position": [
+    -1.0,
+    -3.0,
+    1.4
+   ],
+   "size": [
+    5.5,
+    1.8,
+    2.6
+   ],
+   "function": "Medium-speed diesel, dummy 2,400 kW"
+  },
+  {
+   "id": "EQ_GENSET",
+   "name": "Generator Set",
+   "kind": "engine",
+   "deck": "DECK_00_TANK_TOP",
+   "position": [
+    7.0,
+    0.0,
+    1.4
+   ],
+   "size": [
+    3.0,
+    1.4,
+    1.8
+   ],
+   "function": "Auxiliary generator"
+  },
+  {
+   "id": "EQ_BOW_THRUSTER",
+   "name": "Bow Thruster",
+   "kind": "thruster",
+   "deck": "DECK_00_TANK_TOP",
+   "position": [
+    22.0,
+    0.0,
+    2.6
+   ],
+   "size": [
+    1.4,
+    6.0,
+    1.4
+   ],
+   "function": "Transverse tunnel thruster"
+  }
+ ],
+ "model": {
+  "glb": "/models/vessels/hexa-voyager.glb",
+  "preview": "/models/vessels/hexa-voyager-preview.webp",
+  "rootName": "VESSEL_ROOT",
+  "hierarchy": [
+   "HULL",
+   "DECK_00_TANK_TOP",
+   "DECK_01_MAIN",
+   "DECK_02_ACCOMMODATION",
+   "DECK_03_BRIDGE",
+   "EQUIPMENT",
+   "PROPULSION",
+   "HOTSPOTS",
+   "CAMERA_TARGETS"
+  ]
+ }
+}

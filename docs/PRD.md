@@ -1,0 +1,2 @@
+# PRD — HEXA Marine
+Premium maritime website (shipping + shipyard) built as a reusable interactive engine: cinematic homepage, fleet viewer, interactive General Arrangement (Vessel Explorer), interactive shipyard, floating-dock simulation. Local JSON data only; no backend. All content is demonstration data; the GA and docking simulation must never be presented as engineering documents. Full scope: 10 pages, see DEVELOPMENT_PLAN.md (Phases 0–6).

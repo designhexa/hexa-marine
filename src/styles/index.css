@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --color-ocean: #081b2b;
+  --color-marine: #12354d;
+  --color-cyan: #39b9d7;
+  --color-steel: #e7edf2;
+  --font-heading: "Manrope Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+html { background: var(--color-ocean); color: #fff; font-family: var(--font-body); }
+body { margin: 0; min-height: 100vh; }
+h1, h2, h3 { font-family: var(--font-heading); letter-spacing: -0.02em; }
+.glass { background: rgba(8, 27, 43, 0.62); backdrop-filter: blur(14px); border: 1px solid rgba(231, 237, 242, 0.14); }
+.spec { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

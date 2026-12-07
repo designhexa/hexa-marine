@@ -1,0 +1,339 @@
+{
+ "hotspots": [
+  {
+   "id": "HS_WHEELHOUSE",
+   "name": "Wheelhouse",
+   "target": "RM_WHEELHOUSE",
+   "position": [
+    14.5,
+    0.0,
+    13.9
+   ],
+   "camera": {
+    "position": [
+     30.5,
+     -18.0,
+     21.9
+    ],
+    "target": [
+     14.5,
+     0.0,
+     13.9
+    ]
+   },
+   "function": "Navigation and vessel control",
+   "description": "Elevated bridge with 360-degree visibility over the working deck, dynamic positioning console and towing control.",
+   "specs": {
+    "Bridge height": "12.5 m above baseline",
+    "Console": "Dummy DP-1 bridge"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_ENGINE_ROOM",
+   "name": "Engine Room",
+   "target": "RM_ENGINE_ROOM",
+   "position": [
+    2.0,
+    0.0,
+    3.95
+   ],
+   "camera": {
+    "position": [
+     14.0,
+     -20.0,
+     13.95
+    ],
+    "target": [
+     2.0,
+     0.0,
+     3.95
+    ]
+   },
+   "function": "Propulsion machinery space",
+   "description": "Twin medium-speed diesels, generator set and auxiliary systems located midship below the main deck.",
+   "specs": {
+    "Main engines": "2 x 2,400 kW (dummy)",
+    "Genset": "1 x 400 kW (dummy)"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_CREW_CABIN",
+   "name": "Crew Cabin",
+   "target": "RM_CREW_CABIN_03",
+   "position": [
+    7.0,
+    -2.95,
+    11.0
+   ],
+   "camera": {
+    "position": [
+     3.0,
+     -14.95,
+     20.0
+    ],
+    "target": [
+     7.0,
+     -2.95,
+     11.0
+    ]
+   },
+   "function": "Crew accommodation",
+   "description": "Twin-berth cabins on the accommodation deck with private washroom.",
+   "specs": {
+    "Berths": "2 per cabin",
+    "Area": "approx. 16 m2"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_MESS_ROOM",
+   "name": "Mess Room",
+   "target": "RM_MESS",
+   "position": [
+    15.5,
+    -3.25,
+    8.0
+   ],
+   "camera": {
+    "position": [
+     19.5,
+     -17.25,
+     16.0
+    ],
+    "target": [
+     15.5,
+     -3.25,
+     8.0
+    ]
+   },
+   "function": "Dining and recreation",
+   "description": "Shared dining and recreation space forward on the main deck house.",
+   "specs": {
+    "Seating": "14 persons",
+    "Area": "approx. 38 m2"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_GALLEY",
+   "name": "Galley",
+   "target": "RM_GALLEY",
+   "position": [
+    7.5,
+    -3.25,
+    8.0
+   ],
+   "camera": {
+    "position": [
+     1.5,
+     -17.25,
+     16.0
+    ],
+    "target": [
+     7.5,
+     -3.25,
+     8.0
+    ]
+   },
+   "function": "Food preparation",
+   "description": "Fully equipped galley adjacent to the mess room and provision store.",
+   "specs": {
+    "Area": "approx. 29 m2"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_CARGO_DECK",
+   "name": "Cargo Deck",
+   "target": "EQ_TOWING_WINCH",
+   "position": [
+    -16,
+    0,
+    6.5
+   ],
+   "camera": {
+    "position": [
+     -22,
+     -22,
+     24.5
+    ],
+    "target": [
+     -16,
+     0,
+     6.5
+    ]
+   },
+   "function": "Open working deck",
+   "description": "Open aft working deck for deck cargo, towing and anchor handling operations.",
+   "specs": {
+    "Deck area": "approx. 330 m2",
+    "Deck strength": "5 t/m2 (dummy)"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_TOWING_WINCH",
+   "name": "Towing Winch",
+   "target": "EQ_TOWING_WINCH",
+   "position": [
+    0.0,
+    0.0,
+    7.5
+   ],
+   "camera": {
+    "position": [
+     -8.0,
+     -13.0,
+     14.5
+    ],
+    "target": [
+     0.0,
+     0.0,
+     7.5
+    ]
+   },
+   "function": "Towing and anchor handling",
+   "description": "Main towing drum positioned behind the house at the forward end of the working deck.",
+   "specs": {
+    "Rating": "150 t bollard pull (dummy)"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_ANCHOR_HANDLING",
+   "name": "Anchor Handling Area",
+   "target": "EQ_STERN_ROLLER",
+   "position": [
+    -26,
+    0,
+    6.5
+   ],
+   "camera": {
+    "position": [
+     -32,
+     -14,
+     14.5
+    ],
+    "target": [
+     -26,
+     0,
+     6.5
+    ]
+   },
+   "function": "Anchor handling",
+   "description": "Stern roller, shark jaws and towing pins for anchor and chain handling.",
+   "specs": {
+    "Stern roller": "6.0 m wide"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_NAV_MAST",
+   "name": "Navigation Mast",
+   "target": "EQ_NAV_MAST",
+   "position": [
+    14.0,
+    0.0,
+    18.55
+   ],
+   "camera": {
+    "position": [
+     24.0,
+     -14.0,
+     22.55
+    ],
+    "target": [
+     14.0,
+     0.0,
+     18.55
+    ]
+   },
+   "function": "Sensors and antennas",
+   "description": "Radar, GNSS and communication antennas with masthead navigation light.",
+   "specs": {
+    "Height": "approx. 22 m above baseline"
+   },
+   "image": null
+  },
+  {
+   "id": "HS_PROPULSION",
+   "name": "Propulsion System",
+   "target": "EQ_PROP_PS",
+   "position": [
+    -31.5,
+    0,
+    1.4
+   ],
+   "camera": {
+    "position": [
+     -40.5,
+     -9,
+     6.4
+    ],
+    "target": [
+     -31.5,
+     0,
+     1.4
+    ]
+   },
+   "function": "Thrust and steering",
+   "description": "Twin nozzle-mounted controllable pitch propellers with flap rudders.",
+   "specs": {
+    "Propellers": "2 x 3.2 m CPP (dummy)"
+   },
+   "image": null
+  }
+ ],
+ "cameraTargets": {
+  "DECK_00_TANK_TOP": {
+   "position": [
+    -8,
+    -26,
+    15.4
+   ],
+   "target": [
+    0,
+    0,
+    2.4
+   ]
+  },
+  "DECK_01_MAIN": {
+   "position": [
+    -8,
+    -26,
+    20.5
+   ],
+   "target": [
+    0,
+    0,
+    7.5
+   ]
+  },
+  "DECK_02_ACCOMMODATION": {
+   "position": [
+    -8,
+    -26,
+    23.5
+   ],
+   "target": [
+    0,
+    0,
+    10.5
+   ]
+  },
+  "DECK_03_BRIDGE": {
+   "position": [
+    -8,
+    -26,
+    26.5
+   ],
+   "target": [
+    0,
+    0,
+    13.5
+   ]
+  }
+ }
+}
