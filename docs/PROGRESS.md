@@ -34,3 +34,17 @@ Softer shapes + exploded decks (2026-12-07), built with headless Blender again (
 - Equipment is parented to its deck, so every DECK_xx node is a self-contained layer (EQUIPMENT/PROPULSION empties removed; viewer page check updated).
 - Viewer: deck explorer panel (ALL / D03..D00), EXPLODE slider + toggle (layers lift 8 m apart, hull and shells turn into x-ray), deck isolation with a plan-style camera, room labels, hover/click room and equipment details (name, deck, type, function, size, area). Verified in browser: explode, D00/D01/D02 isolation, labels, room click panel.
 - Not verified: mobile/touch layout, fullscreen, D03 isolation, equipment click.
+
+Fleet vessel "Express 2" (2026-12-07), fast crew boat, built with headless Blender from the supplied GA drawing and four photos:
+- `production/scripts/generate_express2.py` -> `express-2-ga.json` + metadata; `production/blender/build-express2.py` -> `express-2.blend`, GLB (1.4 MB), preview.
+- LOA 20.83 / B 4.8 / T 1.07 m from the drawing; depth, heights, hull sections and room limits are visual estimates. Not an engineering document.
+- Decks: D00 lower (13 rooms), D01 main/working deck, D02 wheelhouse (interior from the bridge photo). The supplied drawing is shown as its GA (`public/drawings/express-2-ga.webp`); photos are not stored in the repo.
+- App: `/fleet` page, vessel switcher, `/vessel-viewer/:id` and `/general-arrangement/:id`; deck layout per vessel now lives in `src/data/vessels.json`.
+- Room names are shown only on an isolated deck (they overlapped in the all-decks exploded view).
+- Verified in browser: Express 2 load, explode, D00/D02 isolation, fleet page, GA page, Voyager explode; build passes. Not verified: mobile/touch, fullscreen, night mode and room click on Express 2.
+
+Express 2 body revision (2026-12-07): forward bulwark split in two with the main walkway to a recessed centre door (open hatch hood above); lower, sleeker wheelhouse with rounded roof; console split around the doorway with steps up; rounded U rails on the foredeck; single wrapped bow fender; bow paint line moved forward; lower-deck rooms now follow the hull V (they previously poked through the bottom). Shapes are matched to the photos by eye. Checked with Blender renders and in the viewer; build passes.
+
+Express 2 bulwark (2026-12-07): the bow bulwarks are now thin plates (6 cm, with a cap rail) along the deck edges instead of solid wedges; the open foredeck between them leads to the centre door, and the wheelhouse front is closed down to that deck.
+
+Express 2 nose and water (2026-12-07): bulwark nose is raked and leans in, giving it thickness at the bow that thins to 6 cm aft. The drawn waterline is now 1.68 m (just under the side tyres; `waterline` in vessels.json) with the boot-top moved up to match; the GA draught 1.07 m is unchanged in the data. Viewer sea is now a visible rippled surface that fades for exploded/isolated decks and under-keel views (applies to both vessels).

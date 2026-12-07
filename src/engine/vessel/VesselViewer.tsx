@@ -13,15 +13,8 @@ import { dprRange, hasWebGL, prefersReducedMotion } from '../core/performance'
  */
 export type ViewId = 'iso' | 'port' | 'starboard' | 'bow' | 'stern' | 'top' | 'bottom'
 
-/** Deck layers of the GLB (DECK_xx empties). Index 0 = lowest. */
-export const DECKS = [
-  { id: 'DECK_00_TANK_TOP', tag: 'D00', name: 'Tank Top · Machinery', z: 1.4, cx: -4, dist: 88 },
-  { id: 'DECK_01_MAIN', tag: 'D01', name: 'Main Deck', z: 6.5, cx: 13, dist: 46 },
-  { id: 'DECK_02_ACCOMMODATION', tag: 'D02', name: 'Accommodation Deck', z: 9.5, cx: 12.5, dist: 42 },
-  { id: 'DECK_03_BRIDGE', tag: 'D03', name: 'Bridge Deck', z: 12.5, cx: 13, dist: 40 },
-] as const
-/** vertical distance between exploded layers, metres */
-const GAP = 8
+/** A deck layer of the GLB (a DECK_xx empty). Listed lowest first. cx/dist frame the isolated-deck camera. */
+export interface DeckDef { id: string; tag: string; name: string; z: number; cx: number; dist: number }
 
 export interface PickInfo {
   kind: 'room' | 'equipment'
@@ -36,16 +29,22 @@ export interface PickInfo {
 export interface VesselViewerProps {
   modelUrl: string
   previewUrl?: string
-  draft?: number
+  decks: DeckDef[]
+  /** vertical distance between exploded layers, metres */
+  explodeGap?: number
+  label?: string
+  /** height of the sea surface above the model baseline */
+  waterline?: number
   loa?: number
+  breadth?: number
   className?: string
   onLoaded?: (root: THREE.Object3D) => void
 }
 
 interface Pose { pos: THREE.Vector3; target: THREE.Vector3 }
-const TARGET = new THREE.Vector3(0, 2, 0)
 
-function viewPose(view: ViewId, loa: number, ex = 0): Pose {
+/** layers = half the height the exploded stack adds, so the camera stays centred on it */
+function viewPose(view: ViewId, loa: number, ex = 0, layers = 0): Pose {
   const d = loa * (1.05 + 0.1 * ex)
   const p: Record<ViewId, [number, number, number]> = {
     iso: [d * 0.72, d * 0.42, d * 0.9],
@@ -56,15 +55,15 @@ function viewPose(view: ViewId, loa: number, ex = 0): Pose {
     top: [0.001, d * 1.1, 0.001],
     bottom: [0.001, -d * 0.9, 0.001],
   }
-  const t = TARGET.clone().setY(2 + 12 * ex)
+  const lift = layers * ex
+  const t = new THREE.Vector3(0, loa * 0.03 + lift, 0)
   const pos = new THREE.Vector3(...p[view])
-  pos.y += 12 * ex
+  pos.y += lift
   return { pos, target: t }
 }
 
-function deckPose(deck: number, ex: number, draft: number): Pose {
-  const d = DECKS[deck]
-  const ty = d.z + 1 + ex * deck * GAP - draft
+function deckPose(d: DeckDef, index: number, ex: number, draft: number, gap: number): Pose {
+  const ty = d.z + 1 + ex * index * gap - draft
   const target = new THREE.Vector3(d.cx, ty, 0)
   return { target, pos: new THREE.Vector3(d.cx + d.dist * 0.22, ty + d.dist * 0.78, d.dist * 0.5) }
 }
@@ -105,11 +104,48 @@ function CameraController({ goal, nonce, ortho }: { goal: Pose; nonce: number; o
   return null
 }
 
-function Sea({ night }: { night: boolean }) {
+/** tileable ripple normal map, generated so no texture has to be downloaded */
+function rippleNormals(size = 128) {
+  const data = new Uint8Array(size * size * 4)
+  const waves: [number, number, number, number][] = [[3, 1, 1.0, 0], [-2, 5, 0.6, 1.7], [7, -4, 0.35, 3.9], [11, 9, 0.18, 5.1]]
+  const n = new THREE.Vector3()
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    let dx = 0, dy = 0
+    for (const [kx, ky, a, ph] of waves) {
+      const c = Math.cos((2 * Math.PI * (kx * x + ky * y)) / size + ph) * a
+      dx += c * kx * 0.12
+      dy += c * ky * 0.12
+    }
+    n.set(-dx, -dy, 3).normalize()
+    data.set([(n.x * 0.5 + 0.5) * 255, (n.y * 0.5 + 0.5) * 255, (n.z * 0.5 + 0.5) * 255, 255], (y * size + x) * 4)
+  }
+  const t = new THREE.DataTexture(data, size, size)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  t.repeat.set(160, 160)
+  t.generateMipmaps = true
+  t.minFilter = THREE.LinearMipmapLinearFilter
+  t.magFilter = THREE.LinearFilter
+  t.needsUpdate = true
+  return t
+}
+
+/** Sea surface at y = 0. Fades out for exploded / isolated decks and when the camera dives below it. */
+function Sea({ night, seeThrough }: { night: boolean; seeThrough: boolean }) {
+  const normals = useMemo(() => rippleNormals(), [])
+  useEffect(() => () => normals.dispose(), [normals])
+  const mat = useRef<THREE.MeshStandardMaterial>(null)
+  useFrame(({ camera }, dt) => {
+    const m = mat.current
+    if (!m) return
+    const to = camera.position.y < 0 ? 0.25 : seeThrough ? 0.16 : 0.84
+    m.opacity += (to - m.opacity) * Math.min(1, dt * 5)
+    if (!prefersReducedMotion() && m.normalMap) m.normalMap.offset.x = (m.normalMap.offset.x + dt * 0.012) % 1
+  })
   return (
-    <mesh rotation-x={-Math.PI / 2} position-y={0}>
+    <mesh rotation-x={-Math.PI / 2} renderOrder={1}>
       <planeGeometry args={[2400, 2400]} />
-      <meshStandardMaterial color={night ? '#06141f' : '#16587a'} roughness={0.25} metalness={0.2} transparent opacity={0.5} depthWrite={false} side={THREE.DoubleSide} />
+      <meshStandardMaterial ref={mat} color={night ? '#06202c' : '#0f7288'} roughness={0.22} metalness={0.1} normalMap={normals} normalScale={[0.26, 0.26]}
+        envMapIntensity={0.45} transparent opacity={0.84} depthWrite={false} side={THREE.DoubleSide} />
     </mesh>
   )
 }
@@ -119,9 +155,9 @@ type Layer = 'hull' | 'shell' | 'room' | 'furn' | 'solid'
 interface Prepared { mesh: THREE.Mesh; owner: THREE.Object3D; layer: Layer; deck: number; op: number }
 interface RoomLabel { id: string; name: string; deck: number; pos: THREE.Vector3 }
 
-function deckIndexOf(o: THREE.Object3D): number {
+function deckIndexOf(o: THREE.Object3D, defs: DeckDef[]): number {
   for (let p: THREE.Object3D | null = o; p; p = p.parent) {
-    const i = DECKS.findIndex((d) => d.id === p!.name)
+    const i = defs.findIndex((d) => d.id === p!.name)
     if (i >= 0) return i
   }
   return -1
@@ -136,9 +172,9 @@ function ownerOf(o: THREE.Object3D): THREE.Object3D {
   return o
 }
 
-function toPick(o: THREE.Object3D): PickInfo | null {
+function toPick(o: THREE.Object3D, defs: DeckDef[]): PickInfo | null {
   const u = o.userData
-  const deck = deckIndexOf(o)
+  const deck = deckIndexOf(o, defs)
   const box = new THREE.Box3().setFromObject(o)
   const sz = box.getSize(new THREE.Vector3())
   if (u.room_id) return { kind: 'room', id: u.room_id, name: u.room_name, deck, category: u.category, detail: u.function, size: [sz.x, sz.z, 0] }
@@ -147,6 +183,9 @@ function toPick(o: THREE.Object3D): PickInfo | null {
 }
 
 interface ModelProps {
+  defs: DeckDef[]
+  gap: number
+  breadth: number
   url: string
   draft: number
   wireframe: boolean
@@ -160,7 +199,7 @@ interface ModelProps {
   onHover: (id: string | null) => void
 }
 
-function VesselModel({ url, draft, wireframe, explode, focus, labels, highlight, onLoaded, onRooms, onPick, onHover }: ModelProps) {
+function VesselModel({ defs, gap, breadth, url, draft, wireframe, explode, focus, labels, highlight, onLoaded, onRooms, onPick, onHover }: ModelProps) {
   const gltf = useGLTF(url)
   const { scene, items, decks, roomLabels, rooms } = useMemo(() => {
     const sc = gltf.scene.clone(true)
@@ -174,25 +213,28 @@ function VesselModel({ url, draft, wireframe, explode, focus, labels, highlight,
       m.material = Array.isArray(m.material) ? m.material.map((x) => x.clone()) : m.material.clone()
       const owner = ownerOf(m)
       const part = owner.userData.part as string | undefined
-      const layer: Layer = owner.name.startsWith('HULL') || m.name.startsWith('HULL') ? 'hull' : part === 'room' ? 'room' : part === 'furniture' ? 'furn' : part && SHELL_PARTS.has(part) ? 'shell' : 'solid'
-      list.push({ mesh: m, owner, layer, deck: deckIndexOf(m), op: 1 })
+      // anything parented under the hull (lettering, fenders, strakes) fades with it
+      let onHull = false
+      for (let p: THREE.Object3D | null = m; p; p = p.parent) if (p.name.startsWith('HULL')) onHull = true
+      const layer: Layer = onHull ? 'hull' : part === 'room' ? 'room' : part === 'furniture' ? 'furn' : owner.userData.fade === 'shell' || (part && SHELL_PARTS.has(part)) ? 'shell' : 'solid'
+      list.push({ mesh: m, owner, layer, deck: deckIndexOf(m, defs), op: 1 })
       if (part === 'room') {
         const box = new THREE.Box3().setFromObject(owner)
         const c = box.getCenter(new THREE.Vector3())
-        const deck = deckIndexOf(owner)
+        const deck = deckIndexOf(owner, defs)
         if (!roomLabels.some((r) => r.id === owner.userData.room_id)) {
           roomLabels.push({ id: owner.userData.room_id, name: owner.userData.room_name, deck, pos: new THREE.Vector3(c.x, box.min.y + 0.6, c.z) })
-          const info = toPick(owner)
+          const info = toPick(owner, defs)
           if (info) rooms.push(info)
         }
       }
     })
-    const decks = DECKS.map((d) => sc.getObjectByName(d.id) ?? null)
+    const decks = defs.map((d) => sc.getObjectByName(d.id) ?? null)
     return { scene: sc, items: list, decks, roomLabels, rooms }
-  }, [gltf.scene])
+  }, [gltf.scene, defs])
 
   const labelGroups = useRef<(THREE.Group | null)[]>([])
-  const st = useRef({ ex: 0, fx: 0, dv: [1, 1, 1, 1], dirty: true })
+  const st = useRef({ ex: 0, fx: 0, dv: defs.map(() => 1), dirty: true })
 
   useEffect(() => {
     for (const it of items) for (const mat of Array.isArray(it.mesh.material) ? it.mesh.material : [it.mesh.material]) {
@@ -234,10 +276,10 @@ function VesselModel({ url, draft, wireframe, explode, focus, labels, highlight,
     }
     s.ex = step(s.ex, explode)
     s.fx = step(s.fx, fxT)
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < defs.length; i++) {
       const to = focus < 0 ? 1 : i === focus ? 1 : i > focus ? 0 : 0.12
       s.dv[i] = step(s.dv[i], to)
-      const y = s.ex * i * GAP
+      const y = s.ex * i * gap
       const d = decks[i]
       if (d && d.position.y !== y) d.position.y = y
       const g = labelGroups.current[i]
@@ -271,14 +313,15 @@ function VesselModel({ url, draft, wireframe, explode, focus, labels, highlight,
       const it = items.find((x) => x.mesh === o)
       if (!it) continue
       if (it.layer === 'furn') continue
-      const info = toPick(it.owner)
+      const info = toPick(it.owner, defs)
       if (info && (it.deck < 0 || st.current.dv[it.deck] > 0.3)) return info
       if (it.op > 0.5) return null // opaque surface in front blocks picking behind it
     }
     return null
   }
 
-  const shownDecks = (i: number) => labels && (focus >= 0 ? i === focus : explode > 0.5)
+  // room names only on the isolated deck; with every deck shown they pile on top of each other, so only deck tags appear
+  const shownDecks = (i: number) => labels && i === focus
   return (
     <group position={[0, -draft, 0]}>
       <primitive
@@ -287,7 +330,7 @@ function VesselModel({ url, draft, wireframe, explode, focus, labels, highlight,
         onPointerOut={() => onHover(null)}
         onClick={(e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onPick(pickAt(e)) }}
       />
-      {DECKS.map((d, i) => (
+      {defs.map((d, i) => (
         <group key={d.id} ref={(el) => { labelGroups.current[i] = el }}>
           {shownDecks(i) && roomLabels.filter((r) => r.deck === i).map((r) => (
             <Html key={r.id} position={r.pos} center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
@@ -295,7 +338,7 @@ function VesselModel({ url, draft, wireframe, explode, focus, labels, highlight,
             </Html>
           ))}
           {labels && explode > 0.5 && focus < 0 && (
-            <Html position={[d.cx, d.z + 0.2, -11]} center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
+            <Html position={[d.cx, d.z + 0.2, -(breadth * 0.5 + breadth * 0.2)]} center zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
               <span className="spec whitespace-nowrap rounded-sm bg-cyan px-2 py-0.5 text-[10px] font-bold text-ocean">{d.tag} · {d.name.toUpperCase()}</span>
             </Html>
           )}
@@ -336,8 +379,8 @@ function LoadingOverlay({ previewUrl }: { previewUrl?: string }) {
 
 function Fallback({ previewUrl, message }: { previewUrl?: string; message: string }) {
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-ocean" role="img" aria-label="HEXA Voyager preview image">
-      {previewUrl && <img src={previewUrl} alt="HEXA Voyager preview" className="absolute inset-0 h-full w-full object-cover" />}
+    <div className="absolute inset-0 flex items-center justify-center bg-ocean" role="img" aria-label="Vessel preview image">
+      {previewUrl && <img src={previewUrl} alt={'Vessel preview'} className="absolute inset-0 h-full w-full object-cover" />}
       <p className="glass spec relative px-4 py-2 text-steel">{message}</p>
     </div>
   )
@@ -354,7 +397,7 @@ const VIEWS: { id: ViewId; label: string }[] = [
   { id: 'port', label: 'PORT' }, { id: 'starboard', label: 'STBD' }, { id: 'bow', label: 'BOW' }, { id: 'stern', label: 'STERN' }, { id: 'top', label: 'TOP' }, { id: 'bottom', label: 'BTM' },
 ]
 
-export function VesselViewer({ modelUrl, previewUrl, draft = 5, loa = 65, className = '', onLoaded }: VesselViewerProps) {
+export function VesselViewer({ modelUrl, previewUrl, decks, explodeGap = 8, label = 'VESSEL', waterline = 5, loa = 65, breadth = 16, className = '', onLoaded }: VesselViewerProps) {
   const box = useRef<HTMLDivElement>(null)
   const [webgl] = useState(hasWebGL)
   const [ready, setReady] = useState(false)
@@ -373,7 +416,9 @@ export function VesselViewer({ modelUrl, previewUrl, draft = 5, loa = 65, classN
   const [picked, setPicked] = useState<PickInfo | null>(null)
   const [hover, setHover] = useState<string | null>(null)
   const exFlag = explode > 0.5 ? 1 : 0
-  const goal = useMemo(() => (focus >= 0 ? deckPose(focus, explode, draft) : viewPose(view, loa, exFlag)), [view, loa, exFlag, focus, explode, draft])
+  const goal = useMemo(
+    () => (focus >= 0 ? deckPose(decks[focus], focus, explode, waterline, explodeGap) : viewPose(view, loa, exFlag, ((decks.length - 1) * explodeGap) / 2)),
+    [view, loa, exFlag, focus, explode, waterline, decks, explodeGap])
   const dpr = useMemo(dprRange, [])
 
   useEffect(() => {
@@ -407,14 +452,14 @@ export function VesselViewer({ modelUrl, previewUrl, draft = 5, loa = 65, classN
       <ErrorBoundary fallback={<Fallback previewUrl={previewUrl} message="3D model could not be loaded — showing preview image" />}>
         <Canvas dpr={dpr} gl={{ antialias: true, powerPreference: 'high-performance' }} style={{ background: night ? '#050f18' : '#b4cde0' }} onPointerMissed={() => setPicked(null)}>
           {ortho
-            ? <OrthographicCamera makeDefault zoom={13} near={-500} far={2000} position={[50, 30, 60]} />
-            : <PerspectiveCamera makeDefault fov={38} near={0.5} far={9000} position={[50, 30, 60]} />}
+            ? <OrthographicCamera makeDefault zoom={(13 * 65) / loa} near={-500} far={2000} position={[loa * 0.77, loa * 0.46, loa * 0.92]} />
+            : <PerspectiveCamera makeDefault fov={38} near={0.5} far={9000} position={[loa * 0.77, loa * 0.46, loa * 0.92]} />}
           <OrbitControls makeDefault enableDamping dampingFactor={0.08} autoRotate={auto} autoRotateSpeed={0.5} minDistance={8} maxDistance={400} maxPolarAngle={Math.PI} />
           <CameraController goal={goal} nonce={nonce} ortho={ortho} />
           <Lighting night={night} />
-          <Sea night={night} />
+          <Sea night={night} seeThrough={explode > 0.02 || focus >= 0} />
           <Suspense fallback={null}>
-            <VesselModel url={modelUrl} draft={draft} wireframe={wire} explode={explode} focus={focus} labels={labels} highlight={hover ?? picked?.id ?? null}
+            <VesselModel defs={decks} gap={explodeGap} breadth={breadth} url={modelUrl} draft={waterline} wireframe={wire} explode={explode} focus={focus} labels={labels} highlight={hover ?? picked?.id ?? null}
               onLoaded={handleLoaded} onRooms={handleRooms} onPick={handlePick} onHover={handleHover} />
           </Suspense>
         </Canvas>
@@ -431,8 +476,8 @@ export function VesselViewer({ modelUrl, previewUrl, draft = 5, loa = 65, classN
               <div>
                 <p className="spec mb-1 flex items-center gap-1.5 text-cyan"><Layers size={13} /> DECKS</p>
                 <button className={row(focus < 0)} onClick={() => { setFocus(-1); setNonce((n) => n + 1) }} aria-pressed={focus < 0}>ALL DECKS</button>
-                {[...DECKS].reverse().map((d) => {
-                  const i = DECKS.indexOf(d)
+                {[...decks].reverse().map((d) => {
+                  const i = decks.indexOf(d)
                   return <button key={d.id} className={row(focus === i)} onClick={() => pickDeck(i)} aria-pressed={focus === i}><b>{d.tag}</b><span className="truncate">{d.name}</span></button>
                 })}
               </div>
@@ -446,7 +491,7 @@ export function VesselViewer({ modelUrl, previewUrl, draft = 5, loa = 65, classN
               </div>
               {deckRooms.length > 0 && (
                 <div>
-                  <p className="spec mb-1 text-cyan">ROOMS · {DECKS[focus].tag} ({deckRooms.length})</p>
+                  <p className="spec mb-1 text-cyan">ROOMS · {decks[focus].tag} ({deckRooms.length})</p>
                   <div className="max-h-48 overflow-y-auto">
                     {deckRooms.map((r) => <button key={r.id} className={row(picked?.id === r.id)} onClick={() => setPicked(r)} onMouseEnter={() => setHover(r.id)} onMouseLeave={() => setHover(null)}><span className="truncate">{r.name}</span></button>)}
                   </div>
@@ -467,13 +512,13 @@ export function VesselViewer({ modelUrl, previewUrl, draft = 5, loa = 65, classN
             <button onClick={() => setPicked(null)} aria-label="Close details" className="text-steel hover:text-cyan"><X size={15} /></button>
           </div>
           <dl className="spec mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-steel">
-            {picked.deck >= 0 && <><dt className="text-steel/60">DECK</dt><dd>{DECKS[picked.deck].tag} · {DECKS[picked.deck].name}</dd></>}
+            {picked.deck >= 0 && <><dt className="text-steel/60">DECK</dt><dd>{decks[picked.deck].tag} · {decks[picked.deck].name}</dd></>}
             {picked.category && <><dt className="text-steel/60">{picked.kind === 'room' ? 'TYPE' : 'KIND'}</dt><dd>{picked.category}</dd></>}
             {picked.detail && <><dt className="text-steel/60">FUNCTION</dt><dd>{picked.detail}</dd></>}
             {picked.size && <><dt className="text-steel/60">SIZE</dt><dd>{picked.size.filter((n) => n > 0).map((n) => n.toFixed(1)).join(' × ')} m</dd></>}
             {picked.size && picked.kind === 'room' && <><dt className="text-steel/60">AREA</dt><dd>{(picked.size[0] * picked.size[1]).toFixed(1)} m²</dd></>}
           </dl>
-          <p className="spec mt-2 text-[9px] text-steel/50">DEMONSTRATION DATA · NOT AN ENGINEERING DOCUMENT</p>
+          <p className="spec mt-2 text-[9px] text-steel/50">VISUALISATION DATA · NOT AN ENGINEERING DOCUMENT</p>
         </div>
       )}
 
@@ -492,7 +537,7 @@ export function VesselViewer({ modelUrl, previewUrl, draft = 5, loa = 65, classN
         <button className={btn(wire)} onClick={() => setWire((w) => !w)} title="Technical wireframe" aria-label="Wireframe" aria-pressed={wire}><Grid3x3 size={15} /></button>
         <button className={btn(false)} onClick={() => (fs ? document.exitFullscreen() : box.current?.requestFullscreen())} title="Fullscreen" aria-label="Fullscreen">{fs ? <Minimize size={15} /> : <Maximize size={15} />}</button>
       </div>
-      <p className="spec pointer-events-none absolute left-4 top-3 z-20 flex items-center gap-2 text-ocean/80"><Box size={13} /> HEXA VOYAGER · DEMO MODEL</p>
+      <p className="spec pointer-events-none absolute left-4 top-3 z-20 flex items-center gap-2 text-ocean/80"><Box size={13} /> {label} · 3D VISUALISATION</p>
     </div>
   )
 }

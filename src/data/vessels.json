@@ -1,13 +1,176 @@
 {
-  "disclaimer": "DEMONSTRATION DATA — all vessel specifications are fictional and for website demonstration only.",
+  "disclaimer": "DEMONSTRATION DATA — specifications are fictional unless a vessel is marked with a reference source.",
   "vessels": [
-    { "id": "hexa-voyager", "name": "HEXA Voyager", "type": "Anchor Handling Tug Supply", "loa": 65, "breadth": 16, "depth": 6.5, "draft": 5, "yearBuilt": 2018, "model": "/models/vessels/hexa-voyager.glb", "preview": "/models/vessels/hexa-voyager-preview.webp", "metadata": "/models/vessels/hexa-voyager-metadata.json", "hotspots": "/models/vessels/hexa-voyager-hotspots.json" },
-    { "id": "hexa-horizon", "name": "HEXA Horizon", "type": "Platform Supply Vessel", "loa": 78, "breadth": 18, "depth": 7.8, "draft": 5.8, "yearBuilt": 2019, "model": null },
-    { "id": "hexa-titan", "name": "HEXA Titan", "type": "Harbour Tug", "loa": 32, "breadth": 11, "depth": 4.6, "draft": 3.8, "yearBuilt": 2016, "model": null },
-    { "id": "hexa-pioneer", "name": "HEXA Pioneer", "type": "Landing Craft Tank", "loa": 70, "breadth": 15, "depth": 4.2, "draft": 2.6, "yearBuilt": 2017, "model": null },
-    { "id": "hexa-falcon", "name": "HEXA Falcon", "type": "Fast Crew Boat", "loa": 38, "breadth": 8, "depth": 3.4, "draft": 1.9, "yearBuilt": 2020, "model": null },
-    { "id": "hexa-atlas", "name": "HEXA Atlas", "type": "Deck Cargo Barge", "loa": 90, "breadth": 24, "depth": 5.5, "draft": 4.2, "yearBuilt": 2015, "model": null },
-    { "id": "hexa-endeavour", "name": "HEXA Endeavour", "type": "Multipurpose Support Vessel", "loa": 72, "breadth": 17, "depth": 7.0, "draft": 5.2, "yearBuilt": 2021, "model": null },
-    { "id": "hexa-neptune", "name": "HEXA Neptune", "type": "Coastal Tanker", "loa": 85, "breadth": 16, "depth": 7.2, "draft": 5.6, "yearBuilt": 2014, "model": null }
+    {
+      "id": "hexa-voyager",
+      "name": "HEXA Voyager",
+      "type": "Anchor Handling Tug Supply",
+      "loa": 65,
+      "breadth": 16,
+      "depth": 6.5,
+      "draft": 5,
+      "yearBuilt": 2018,
+      "model": "/models/vessels/hexa-voyager.glb",
+      "preview": "/models/vessels/hexa-voyager-preview.webp",
+      "metadata": "/models/vessels/hexa-voyager-metadata.json",
+      "hotspots": "/models/vessels/hexa-voyager-hotspots.json",
+      "ga": "/drawings/hexa-voyager-ga.svg",
+      "explodeGap": 8,
+      "decks": [
+        {
+          "id": "DECK_00_TANK_TOP",
+          "tag": "D00",
+          "name": "Tank Top · Machinery",
+          "z": 1.4,
+          "cx": -4,
+          "dist": 88
+        },
+        {
+          "id": "DECK_01_MAIN",
+          "tag": "D01",
+          "name": "Main Deck",
+          "z": 6.5,
+          "cx": 13,
+          "dist": 46
+        },
+        {
+          "id": "DECK_02_ACCOMMODATION",
+          "tag": "D02",
+          "name": "Accommodation Deck",
+          "z": 9.5,
+          "cx": 12.5,
+          "dist": 42
+        },
+        {
+          "id": "DECK_03_BRIDGE",
+          "tag": "D03",
+          "name": "Bridge Deck",
+          "z": 12.5,
+          "cx": 13,
+          "dist": 40
+        }
+      ]
+    },
+    {
+      "id": "express-2",
+      "name": "Express 2",
+      "type": "Fast Crew Boat",
+      "loa": 20.83,
+      "breadth": 4.8,
+      "depth": 2.35,
+      "draft": 1.07,
+      "yearBuilt": null,
+      "callSign": "YDA 4678",
+      "source": "Principal dimensions from the supplied GA drawing; depth and layout heights estimated.",
+      "model": "/models/vessels/express-2.glb",
+      "preview": "/models/vessels/express-2-preview.webp",
+      "metadata": "/models/vessels/express-2-metadata.json",
+      "ga": "/drawings/express-2-ga.webp",
+      "explodeGap": 3.2,
+      "decks": [
+        {
+          "id": "DECK_00_LOWER",
+          "tag": "D00",
+          "name": "Lower Deck",
+          "z": 1.0,
+          "cx": -1.5,
+          "dist": 36
+        },
+        {
+          "id": "DECK_01_MAIN",
+          "tag": "D01",
+          "name": "Main Deck",
+          "z": 2.7,
+          "cx": -0.5,
+          "dist": 38
+        },
+        {
+          "id": "DECK_02_WHEELHOUSE",
+          "tag": "D02",
+          "name": "Wheelhouse",
+          "z": 3.8,
+          "cx": 2.4,
+          "dist": 15
+        }
+      ],
+      "waterline": 1.68
+    },
+    {
+      "id": "hexa-horizon",
+      "name": "HEXA Horizon",
+      "type": "Platform Supply Vessel",
+      "loa": 78,
+      "breadth": 18,
+      "depth": 7.8,
+      "draft": 5.8,
+      "yearBuilt": 2019,
+      "model": null
+    },
+    {
+      "id": "hexa-titan",
+      "name": "HEXA Titan",
+      "type": "Harbour Tug",
+      "loa": 32,
+      "breadth": 11,
+      "depth": 4.6,
+      "draft": 3.8,
+      "yearBuilt": 2016,
+      "model": null
+    },
+    {
+      "id": "hexa-pioneer",
+      "name": "HEXA Pioneer",
+      "type": "Landing Craft Tank",
+      "loa": 70,
+      "breadth": 15,
+      "depth": 4.2,
+      "draft": 2.6,
+      "yearBuilt": 2017,
+      "model": null
+    },
+    {
+      "id": "hexa-falcon",
+      "name": "HEXA Falcon",
+      "type": "Fast Crew Boat",
+      "loa": 38,
+      "breadth": 8,
+      "depth": 3.4,
+      "draft": 1.9,
+      "yearBuilt": 2020,
+      "model": null
+    },
+    {
+      "id": "hexa-atlas",
+      "name": "HEXA Atlas",
+      "type": "Deck Cargo Barge",
+      "loa": 90,
+      "breadth": 24,
+      "depth": 5.5,
+      "draft": 4.2,
+      "yearBuilt": 2015,
+      "model": null
+    },
+    {
+      "id": "hexa-endeavour",
+      "name": "HEXA Endeavour",
+      "type": "Multipurpose Support Vessel",
+      "loa": 72,
+      "breadth": 17,
+      "depth": 7.0,
+      "draft": 5.2,
+      "yearBuilt": 2021,
+      "model": null
+    },
+    {
+      "id": "hexa-neptune",
+      "name": "HEXA Neptune",
+      "type": "Coastal Tanker",
+      "loa": 85,
+      "breadth": 16,
+      "depth": 7.2,
+      "draft": 5.6,
+      "yearBuilt": 2014,
+      "model": null
+    }
   ]
 }

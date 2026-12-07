@@ -1,0 +1,317 @@
+{
+ "meta": {
+  "vessel": "Express 2",
+  "type": "Fast Crew Boat",
+  "callSign": "YDA 4678",
+  "units": "m",
+  "disclaimer": "Principal dimensions from the supplied GA drawing; layout and heights estimated visually from the drawing and photos. 3D visualisation only - not an engineering document."
+ },
+ "dimensions": {
+  "loa": 20.83,
+  "lwl": 18.77,
+  "breadth": 4.8,
+  "depth": 2.35,
+  "draft": 1.07
+ },
+ "deckElevations": {
+  "DECK_00_LOWER": 1.0,
+  "DECK_01_MAIN": 2.7,
+  "DECK_02_WHEELHOUSE": 3.8
+ },
+ "rooms": [
+  {
+   "id": "RM_FOREPEAK",
+   "name": "Forepeak Store",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    3.2,
+    4.95
+   ],
+   "x": [
+    5.465,
+    7.215
+   ],
+   "y": [
+    -1.05,
+    1.05
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Anchor rope and deck stores",
+   "category": "storage"
+  },
+  {
+   "id": "RM_BERTH_SB",
+   "name": "Crew Bunk (Stbd)",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    5.0,
+    6.8
+   ],
+   "x": [
+    3.615,
+    5.415
+   ],
+   "y": [
+    -1.95,
+    -0.5
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Crew sleeping berth",
+   "category": "accommodation"
+  },
+  {
+   "id": "RM_BERTH_PS",
+   "name": "Crew Bunk (Port)",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    5.0,
+    6.8
+   ],
+   "x": [
+    3.615,
+    5.415
+   ],
+   "y": [
+    0.5,
+    1.95
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Crew sleeping berth",
+   "category": "accommodation"
+  },
+  {
+   "id": "RM_BUNK_LOBBY",
+   "name": "Bunk Lobby",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    5.0,
+    7.8
+   ],
+   "x": [
+    2.615,
+    5.415
+   ],
+   "y": [
+    -0.48,
+    0.48
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Access to berths, shower and WC",
+   "category": "circulation"
+  },
+  {
+   "id": "RM_SHOWER",
+   "name": "Shower",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    6.85,
+    7.8
+   ],
+   "x": [
+    2.615,
+    3.565
+   ],
+   "y": [
+    -2.05,
+    -0.5
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Crew shower",
+   "category": "service"
+  },
+  {
+   "id": "RM_WC",
+   "name": "WC",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    6.85,
+    7.8
+   ],
+   "x": [
+    2.615,
+    3.565
+   ],
+   "y": [
+    0.5,
+    2.05
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Crew toilet",
+   "category": "service"
+  },
+  {
+   "id": "RM_GALLEY",
+   "name": "Galley",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    7.85,
+    9.9
+   ],
+   "x": [
+    0.515,
+    2.565
+   ],
+   "y": [
+    -2.05,
+    -0.35
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Sink and stove",
+   "category": "service"
+  },
+  {
+   "id": "RM_MESS",
+   "name": "Mess",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    7.85,
+    9.9
+   ],
+   "x": [
+    0.515,
+    2.565
+   ],
+   "y": [
+    0.35,
+    2.05
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Crew dining",
+   "category": "accommodation"
+  },
+  {
+   "id": "RM_PASSENGER",
+   "name": "Passenger Seating",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    9.95,
+    11.85
+   ],
+   "x": [
+    -1.435,
+    0.465
+   ],
+   "y": [
+    -2.1,
+    0.1
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Crew transfer passenger seats",
+   "category": "accommodation"
+  },
+  {
+   "id": "RM_LOUNGE",
+   "name": "Passenger Bench",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    9.95,
+    11.85
+   ],
+   "x": [
+    -1.435,
+    0.465
+   ],
+   "y": [
+    0.15,
+    2.1
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "L-shaped passenger bench",
+   "category": "accommodation"
+  },
+  {
+   "id": "RM_ENGINE_ROOM",
+   "name": "Engine Room",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    11.9,
+    15.9
+   ],
+   "x": [
+    -5.485,
+    -1.485
+   ],
+   "y": [
+    -2.1,
+    2.1
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Twin propulsion engines",
+   "category": "machinery"
+  },
+  {
+   "id": "RM_AFT_COMPARTMENT",
+   "name": "Aft Compartment",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    15.95,
+    18.9
+   ],
+   "x": [
+    -8.485,
+    -5.535
+   ],
+   "y": [
+    -2.1,
+    2.1
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Fresh water tanks and shaft space",
+   "category": "storage"
+  },
+  {
+   "id": "RM_STEERING",
+   "name": "Steering Gear",
+   "deck": "DECK_00_LOWER",
+   "s": [
+    18.95,
+    20.55
+   ],
+   "x": [
+    -10.135,
+    -8.535
+   ],
+   "y": [
+    -2.05,
+    2.05
+   ],
+   "z0": 1.0,
+   "height": 1.7,
+   "function": "Rudder stocks and steering gear",
+   "category": "machinery"
+  },
+  {
+   "id": "RM_WHEELHOUSE",
+   "name": "Wheelhouse",
+   "deck": "DECK_02_WHEELHOUSE",
+   "s": [
+    7.05,
+    9.85
+   ],
+   "x": [
+    0.565,
+    3.365
+   ],
+   "y": [
+    -1.6,
+    1.6
+   ],
+   "z0": 3.8,
+   "height": 1.7,
+   "function": "Navigation and manoeuvring",
+   "category": "navigation"
+  }
+ ]
+}
