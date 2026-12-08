@@ -74,7 +74,7 @@
           "name": "Lower Deck",
           "z": 1.0,
           "cx": -1.5,
-          "dist": 36
+          "dist": 29
         },
         {
           "id": "DECK_01_MAIN",

@@ -130,15 +130,16 @@ function rippleNormals(size = 128) {
 }
 
 /** Sea surface at y = 0. Fades out for exploded / isolated decks and when the camera dives below it. */
-function Sea({ night, seeThrough }: { night: boolean; seeThrough: boolean }) {
+function Sea({ night, exploded, isolated }: { night: boolean; exploded: boolean; isolated: boolean }) {
   const normals = useMemo(() => rippleNormals(), [])
   useEffect(() => () => normals.dispose(), [normals])
   const mat = useRef<THREE.MeshStandardMaterial>(null)
   useFrame(({ camera }, dt) => {
     const m = mat.current
     if (!m) return
-    const to = camera.position.y < 0 ? 0.25 : seeThrough ? 0.16 : 0.84
+    const to = isolated ? 0 : camera.position.y < 0 ? 0.25 : exploded ? 0.14 : 0.84
     m.opacity += (to - m.opacity) * Math.min(1, dt * 5)
+    m.visible = m.opacity > 0.01   // an isolated deck can sit below the waterline; any film of water washes it out
     if (!prefersReducedMotion() && m.normalMap) m.normalMap.offset.x = (m.normalMap.offset.x + dt * 0.012) % 1
   })
   return (
@@ -457,7 +458,7 @@ export function VesselViewer({ modelUrl, previewUrl, decks, explodeGap = 8, labe
           <OrbitControls makeDefault enableDamping dampingFactor={0.08} autoRotate={auto} autoRotateSpeed={0.5} minDistance={8} maxDistance={400} maxPolarAngle={Math.PI} />
           <CameraController goal={goal} nonce={nonce} ortho={ortho} />
           <Lighting night={night} />
-          <Sea night={night} seeThrough={explode > 0.02 || focus >= 0} />
+          <Sea night={night} exploded={explode > 0.02} isolated={focus >= 0} />
           <Suspense fallback={null}>
             <VesselModel defs={decks} gap={explodeGap} breadth={breadth} url={modelUrl} draft={waterline} wireframe={wire} explode={explode} focus={focus} labels={labels} highlight={hover ?? picked?.id ?? null}
               onLoaded={handleLoaded} onRooms={handleRooms} onPick={handlePick} onHover={handleHover} />

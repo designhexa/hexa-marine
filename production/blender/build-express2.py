@@ -260,7 +260,20 @@ def deck_strip(name, parent, s0, s1, m, inset=0.0, lift=0.0, n=60, part="deck-fl
         me.quad([(X(a), -pa, za), (X(a), pa, za), (X(b), pb, zb), (X(b), -pb, zb)], m)
     return me.make(name, parent, part=part)
 
-deck_strip("MAIN_DECK", D1, 0.05, LOA - 0.02, GREEN)
+# main deck, left open over the sunken passenger room (s 9.95-11.9) and the aisle step behind it
+def main_deck():
+    me = Mesh()
+    S = sorted({0.05 + (LOA - 0.07) * i / 70 for i in range(71)} | {9.95, 11.9, 12.1})
+    for a, b in zip(S, S[1:]):
+        m = (a + b) / 2
+        hole = 1.87 if 9.95 < m < 11.9 else 0.3 if 11.9 < m < 12.1 else 0.0
+        pa, pb, za, zb = hb(a), hb(b), interp(ZD, a), interp(ZD, b)
+        for lo, hi in ([(-1, 1)] if not hole else [(-1, "-"), ("+", 1)]):
+            ya0, yb0 = (-pa, -pb) if lo == -1 else (hole, hole)
+            ya1, yb1 = (pa, pb) if hi == 1 else (-hole, -hole)
+            me.quad([(X(a), ya0, za), (X(a), ya1, za), (X(b), yb1, zb), (X(b), yb0, zb)], GREEN)
+    me.make("MAIN_DECK", D1, part="deck-floor")
+main_deck()
 
 me = Mesh()
 for sg in (-1, 1):
@@ -386,7 +399,7 @@ for sg in (-1, 1):   # side windows of the aft passenger house
     me.quad([(X(10.25), y(3.3), 3.3), (X(12.0), y(3.3), 3.3), (X(12.0), y(4.05), 4.05), (X(10.35), y(4.05), 4.05)], GLASS)
 me.make("WINDOWS_TRUNK", D1, part="windows")
 me = Mesh()
-me.box((X(12.37), -0.7, 3.5), (0.05, 0.75, 1.55), DARK)
+me.box((X(12.37), 0.0, 3.5), (0.05, 0.75, 1.55), DARK)
 me.make("DOOR_AFT", D1, part="doors")
 
 # ------------------------------------------------------------------ wheelhouse (D02)
@@ -684,6 +697,8 @@ for r in GA["rooms"]:
     cm = ROOM_MATS[r["category"]]
     wheel = r["deck"] == "DECK_02_WHEELHOUSE"
     h, t = (0.12, 0.06) if wheel else (1.0, 0.07)
+    if z > DZ["DECK_00_LOWER"] and not wheel:   # sunken passenger room: coaming up to main deck level
+        h = 0.5
     poly = footprint(r)
     me.quad([(x, y, z + 0.06) for x, y in poly], FLOOR)
     for k in range(len(poly)):
@@ -709,12 +724,18 @@ me.box((X(8.85), 1.2, Z + 0.68), (0.55, 0.9, 0.07), WOOD)           # mess table
 me.rod((X(8.85), 1.2, Z), (X(8.85), 1.2, Z + 0.66), 0.06, METAL)
 for s_ in (8.2, 9.5):
     me.box((X(s_), 1.2, Z + 0.28), (0.42, 1.1, 0.14), SEAT)
+PZ = next(r["z0"] for r in GA["rooms"] if r["id"] == "RM_PASSENGER") + 0.06
 for s_ in (10.35, 10.95, 11.55):                                    # six passenger seats
-    for y in (-1.5, -0.6):
-        me.box((X(s_), y, Z + 0.34), (0.42, 0.58, 0.14), SEAT)
-        me.box((X(s_ + 0.24), y, Z + 0.68), (0.1, 0.58, 0.64), SEAT)
-me.box((X(10.85), 1.78, Z + 0.28), (1.65, 0.48, 0.3), SEAT)          # L bench
-me.box((X(11.55), 1.05, Z + 0.28), (0.44, 1.0, 0.3), SEAT)
+    for y in (-1.45, -0.72):
+        me.box((X(s_), y, PZ + 0.34), (0.42, 0.55, 0.14), SEAT)
+        me.box((X(s_ + 0.24), y, PZ + 0.68), (0.1, 0.55, 0.64), SEAT)
+me.box((X(10.85), 1.52, PZ + 0.28), (1.65, 0.48, 0.3), SEAT)         # L bench
+me.box((X(11.55), 0.85, PZ + 0.28), (0.44, 0.9, 0.3), SEAT)
+for k in range(5):                                                  # stairs: lower deck up to the passenger room
+    top = Z + (PZ - Z) * (k + 1) / 5
+    me.box((X(9.05 + k * 0.19), 0, (Z + top) / 2), (0.19, 0.55, top - Z), WOOD)
+me.box((X(10.9), 0, PZ - 0.03), (1.95, 0.6, 0.06), FLOOR)             # aisle
+me.box((X(12.0), 0, PZ + 0.15), (0.2, 0.6, 0.28), WOOD)               # step up to the aft door
 me.box((X(4.35), 0, Z + 0.25), (0.7, 0.75, 0.45), DARK)                # stores
 me.make("FURN_LOWER", D0, part="furniture")
 
@@ -741,8 +762,8 @@ for sg, nm, lab in ((1, "PS", "Port"), (-1, "SB", "Stbd")):
     me.box((X(17.75), sg * 1.05, 1.42), (1.7, 0.95, 0.66), ROOM_MATS["tank"])
     equipment("EQ_FW_TANK_" + nm, f"Fresh Water Tank ({lab})", "tank", D0, me)
 me = Mesh()
-me.box((X(10.9), 0, 0.75), (1.8, 2.4, 0.46), DARK)
-equipment("EQ_FUEL_TANK", "Fuel Tank (below floor)", "tank", D0, me)
+me.box((X(10.92), 0, 1.43), (1.9, 2.8, 1.34), DARK)
+equipment("EQ_FUEL_TANK", "Fuel Tank (below passenger floor)", "tank", D0, me)
 
 # the photos show a lower, sleeker wheelhouse than a straight read of the profile: squash everything above its floor
 FLOOR_Z, SQUASH = DZ["DECK_02_WHEELHOUSE"], 0.83
