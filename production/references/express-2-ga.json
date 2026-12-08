@@ -190,7 +190,7 @@
   {
    "id": "RM_PASSENGER",
    "name": "Passenger Seating",
-   "deck": "DECK_00_LOWER",
+   "deck": "DECK_01_MAIN",
    "s": [
     9.95,
     11.9
@@ -211,7 +211,7 @@
   {
    "id": "RM_LOUNGE",
    "name": "Passenger Bench",
-   "deck": "DECK_00_LOWER",
+   "deck": "DECK_01_MAIN",
    "s": [
     9.95,
     11.9

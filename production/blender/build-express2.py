@@ -725,17 +725,20 @@ me.rod((X(8.85), 1.2, Z), (X(8.85), 1.2, Z + 0.66), 0.06, METAL)
 for s_ in (8.2, 9.5):
     me.box((X(s_), 1.2, Z + 0.28), (0.42, 1.1, 0.14), SEAT)
 PZ = next(r["z0"] for r in GA["rooms"] if r["id"] == "RM_PASSENGER") + 0.06
+lower_furn, me = me, Mesh()          # passenger fit-out is its own mesh: it lifts with the main deck
 for s_ in (10.35, 10.95, 11.55):                                    # six passenger seats
     for y in (-1.45, -0.72):
         me.box((X(s_), y, PZ + 0.34), (0.42, 0.55, 0.14), SEAT)
         me.box((X(s_ + 0.24), y, PZ + 0.68), (0.1, 0.55, 0.64), SEAT)
 me.box((X(10.85), 1.52, PZ + 0.28), (1.65, 0.48, 0.3), SEAT)         # L bench
 me.box((X(11.55), 0.85, PZ + 0.28), (0.44, 0.9, 0.3), SEAT)
+me.box((X(10.9), 0, PZ - 0.03), (1.95, 0.6, 0.06), FLOOR)             # aisle
+me.box((X(12.0), 0, PZ + 0.15), (0.2, 0.6, 0.28), WOOD)               # step up to the aft door
+me.make("FURN_PASSENGER", D1, part="furniture")
+me = lower_furn
 for k in range(5):                                                  # stairs: lower deck up to the passenger room
     top = Z + (PZ - Z) * (k + 1) / 5
     me.box((X(9.05 + k * 0.19), 0, (Z + top) / 2), (0.19, 0.55, top - Z), WOOD)
-me.box((X(10.9), 0, PZ - 0.03), (1.95, 0.6, 0.06), FLOOR)             # aisle
-me.box((X(12.0), 0, PZ + 0.15), (0.2, 0.6, 0.28), WOOD)               # step up to the aft door
 me.box((X(4.35), 0, Z + 0.25), (0.7, 0.75, 0.45), DARK)                # stores
 me.make("FURN_LOWER", D0, part="furniture")
 

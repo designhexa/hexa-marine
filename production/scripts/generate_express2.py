@@ -21,7 +21,7 @@ def room(i, name, deck, s0, s1, y0, y1, func, cat, z0=None):
     return {"id": i, "name": name, "deck": deck, "s": [s0, s1], "x": [round(LOA / 2 - s1, 3), round(LOA / 2 - s0, 3)],
             "y": [y0, y1], "z0": DECKS[deck] if z0 is None else z0, "height": 1.7, "function": func, "category": cat}
 
-L, W = "DECK_00_LOWER", "DECK_02_WHEELHOUSE"
+L, M, W = "DECK_00_LOWER", "DECK_01_MAIN", "DECK_02_WHEELHOUSE"   # the sunken passenger room belongs to the main deck layer
 PAX_Z = 2.15   # raised passenger floor on top of the fuel tank, about half a step below the main deck (side view)
 rooms = [
     room("RM_FOREPEAK", "Forepeak Store", L, 3.2, 4.95, -1.05, 1.05, "Anchor rope and deck stores", "storage"),
@@ -32,8 +32,8 @@ rooms = [
     room("RM_WC", "WC", L, 6.85, 7.8, 0.5, 2.05, "Crew toilet", "service"),
     room("RM_GALLEY", "Galley", L, 7.85, 9.9, -2.05, -0.35, "Sink and stove", "service"),
     room("RM_MESS", "Mess", L, 7.85, 9.9, 0.35, 2.05, "Crew dining", "accommodation"),
-    room("RM_PASSENGER", "Passenger Seating", L, 9.95, 11.9, -1.85, -0.3, "Crew transfer passenger seats", "accommodation", PAX_Z),
-    room("RM_LOUNGE", "Passenger Bench", L, 9.95, 11.9, 0.3, 1.85, "L-shaped passenger bench", "accommodation", PAX_Z),
+    room("RM_PASSENGER", "Passenger Seating", M, 9.95, 11.9, -1.85, -0.3, "Crew transfer passenger seats", "accommodation", PAX_Z),
+    room("RM_LOUNGE", "Passenger Bench", M, 9.95, 11.9, 0.3, 1.85, "L-shaped passenger bench", "accommodation", PAX_Z),
     room("RM_ENGINE_ROOM", "Engine Room", L, 11.9, 15.9, -2.1, 2.1, "Twin propulsion engines", "machinery"),
     room("RM_AFT_COMPARTMENT", "Aft Compartment", L, 15.95, 18.9, -2.1, 2.1, "Fresh water tanks and shaft space", "storage"),
     room("RM_STEERING", "Steering Gear", L, 18.95, 20.55, -2.05, 2.05, "Rudder stocks and steering gear", "machinery"),
