@@ -105,7 +105,7 @@ function CameraController({ goal, nonce, ortho }: { goal: Pose; nonce: number; o
 }
 
 /** tileable ripple normal map, generated so no texture has to be downloaded */
-function rippleNormals(size = 128) {
+export function rippleNormals(size = 128, repeat = 160) {
   const data = new Uint8Array(size * size * 4)
   const waves: [number, number, number, number][] = [[3, 1, 1.0, 0], [-2, 5, 0.6, 1.7], [7, -4, 0.35, 3.9], [11, 9, 0.18, 5.1]]
   const n = new THREE.Vector3()
@@ -121,7 +121,7 @@ function rippleNormals(size = 128) {
   }
   const t = new THREE.DataTexture(data, size, size)
   t.wrapS = t.wrapT = THREE.RepeatWrapping
-  t.repeat.set(160, 160)
+  t.repeat.set(repeat, repeat)
   t.generateMipmaps = true
   t.minFilter = THREE.LinearMipmapLinearFilter
   t.magFilter = THREE.LinearFilter

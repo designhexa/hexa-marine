@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { dprRange, prefersReducedMotion } from '../core/performance'
+import { rippleNormals } from './VesselViewer'
 
 /**
  * HeroVessel — Express 2 as a scroll-driven landing-page stage (no sea, the boat is the focus).
@@ -10,6 +11,7 @@ import { dprRange, prefersReducedMotion } from '../core/performance'
  * shell turn glass, decks lift apart). Values in between cross-fade. Drag / swipe turns the boat.
  */
 const MODEL = '/models/vessels/express-2.glb'
+const WATERLINE = 1.68   // sea height above the model baseline; the base disc sits at world y = 0
 const SHELL_PARTS = new Set(['superstructure', 'bulwark', 'roof', 'windows', 'doors'])
 type Layer = 'hull' | 'shell' | 'room' | 'furn' | 'solid'
 interface Item { mesh: THREE.Mesh; layer: Layer; mats: THREE.Material[] }
@@ -63,7 +65,7 @@ function Boat({ drive, progress }: { drive: React.MutableRefObject<Drive>; progr
   const rock = useRef<THREE.Group>(null)
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const size = useThree((s) => s.size)
-  const look = useMemo(() => new THREE.Vector3(0, 1.4, 0), [])
+  const look = useMemo(() => new THREE.Vector3(0, 1.3, 0), [])
   const [pos, right, up, shift, aim, cur] = useMemo(() => [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3(30, 8, 20)), [])
 
   useFrame(({ clock }, dt) => {
@@ -74,14 +76,16 @@ function Boat({ drive, progress }: { drive: React.MutableRefObject<Drive>; progr
       d.yaw += d.vel * dt
       d.vel *= Math.pow(0.04, dt)
       d.idle += dt
-      if (!reduced && d.idle > 2.5) d.vel += (0.14 - d.vel) * Math.min(1, dt * 0.6)
+      if (!reduced && p >= 0.5 && d.idle > 2.5) d.vel += (0.14 - d.vel) * Math.min(1, dt * 0.6)
+      // hero: rest on the port side, so after a drag the boat eases back to it
+      if (p < 0.5 && d.idle > 3 && Math.abs(d.vel) < 0.3) d.yaw += (Math.round(d.yaw / (2 * Math.PI)) * 2 * Math.PI - d.yaw) * Math.min(1, dt * 1.2)
     }
     d.roll += ((-d.vel * 0.05) - d.roll) * Math.min(1, dt * 4)
     if (pivot.current) pivot.current.rotation.y = d.yaw
     if (rock.current) {
       const a = reduced ? 0 : 1
       rock.current.rotation.z = d.roll + Math.sin(t * 0.9) * 0.01 * a
-      rock.current.position.y = -1.9 + Math.sin(t * 1.1) * 0.06 * a
+      rock.current.position.y = -WATERLINE + Math.sin(t * 1.1) * 0.04 * a
     }
 
     // --- states: a0 solid, a1 wireframe, a2 interior (hat functions along the scroll) ---
@@ -99,16 +103,16 @@ function Boat({ drive, progress }: { drive: React.MutableRefObject<Drive>; progr
     // --- camera ---
     const aspect = size.width / size.height
     const side = aspect >= 1
-    const dist = THREE.MathUtils.clamp((side ? 78 : 40) / aspect, 38, 100)
+    const dist = THREE.MathUtils.clamp((side ? 72 : 36) / aspect, 34, 100)
     const pitch = THREE.MathUtils.clamp(along(p, [0.2, 0.1, 0.5]) + d.pitch + d.hoverY * 0.04, 0.02, 0.9)
-    const az = 0.55 + d.hoverX * 0.06
+    const az = -1.3 + d.hoverX * 0.06   // camera on the port side (-Z), a little toward the bow
     const tx = Math.cos(pitch) * dist
-    pos.set(Math.cos(az) * tx, Math.sin(pitch) * dist + 1.4, Math.sin(az) * tx)
+    pos.set(Math.cos(az) * tx, Math.sin(pitch) * dist + 1.3, Math.sin(az) * tx)
     cur.lerp(pos, Math.min(1, dt * 5))
     camera.position.copy(cur)
     camera.lookAt(look)
     // park the boat beside the copy (desktop) or above it (phones): slide camera and target together, sideways / upwards
-    const sx = side ? along(p, [0.2, -0.2, 0.2]) : 0
+    const sx = side ? along(p, [0.17, -0.17, 0.17]) : 0
     const sy = side ? 0 : 0.2
     const vh = 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     camera.updateMatrix()
@@ -129,6 +133,29 @@ function Boat({ drive, progress }: { drive: React.MutableRefObject<Drive>; progr
   )
 }
 
+/** a round patch of water under the boat, with glowing rims */
+function SeaBase() {
+  const normals = useMemo(() => rippleNormals(128, 9), [])
+  const mat = useRef<THREE.MeshStandardMaterial>(null)
+  useEffect(() => () => normals.dispose(), [normals])
+  useFrame((_, dt) => { if (mat.current?.normalMap && !prefersReducedMotion()) mat.current.normalMap.offset.x += dt * 0.02 })
+  const rims: [number, number, number][] = [[12.2, 12.5, 0.95], [12.5, 13.6, 0.1], [14.2, 14.3, 0.4], [16.4, 16.45, 0.18]]
+  return (
+    <group>
+      <mesh rotation-x={-Math.PI / 2} renderOrder={1}>
+        <circleGeometry args={[12.3, 96]} />
+        <meshStandardMaterial ref={mat} color="#0a5a94" roughness={0.2} metalness={0.2} normalMap={normals} normalScale={[0.5, 0.5]} envMapIntensity={0.9} transparent opacity={0.62} depthWrite={false} />
+      </mesh>
+      {rims.map(([a, b, o], i) => (
+        <mesh key={i} rotation-x={-Math.PI / 2} position-y={0.01} renderOrder={2}>
+          <ringGeometry args={[a, b, 128]} />
+          <meshBasicMaterial color="#3fd4ff" transparent opacity={o} depthWrite={false} toneMapped={false} blending={THREE.AdditiveBlending} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
 function Scene({ drive, progress }: { drive: React.MutableRefObject<Drive>; progress: React.MutableRefObject<number> }) {
   return (
     <>
@@ -140,12 +167,13 @@ function Scene({ drive, progress }: { drive: React.MutableRefObject<Drive>; prog
         <Lightformer form="rect" intensity={1.5} position={[20, 4, 15]} scale={[30, 6, 1]} />
       </Environment>
       <Suspense fallback={null}><Boat drive={drive} progress={progress} /></Suspense>
+      <SeaBase />
     </>
   )
 }
 
 export default function HeroVessel({ progress, onReady }: { progress: React.MutableRefObject<number>; onReady?: () => void }) {
-  const drive = useRef<Drive>({ yaw: -0.6, vel: 0, pitch: 0, hoverX: 0, hoverY: 0, down: false, idle: 0, roll: 0 })
+  const drive = useRef<Drive>({ yaw: 0, vel: 0, pitch: 0, hoverX: 0, hoverY: 0, down: false, idle: 0, roll: 0 })
   const last = useRef({ x: 0, y: 0, t: 0 })
   const [dmin, dmax] = dprRange()
   useEffect(() => { onReady?.() }, [onReady])
