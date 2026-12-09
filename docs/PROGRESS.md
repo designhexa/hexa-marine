@@ -52,3 +52,5 @@ Express 2 nose and water (2026-12-07): bulwark nose is raked and leans in, givin
 Express 2 passenger room (2026-12-08): per the side view, the passenger floor is raised to 2.15 m on top of the fuel tank (1.15 m above the lower deck, 0.55 m below the main deck); main deck is open over it, stairs added from the lower deck and a step up to the aft door; fuel tank enlarged to fill the space beneath. The viewer sea is now fully hidden while a single deck is isolated. Checked with a section render and in the viewer (D00).
 
 - Express 2: Passenger Seating and Passenger Bench (with their fit-out) now belong to the DECK_01_MAIN layer, so they lift with the main deck when exploded; the floor height stays sunken (z 2.15). Fuel tank and lower stairs stay in D00.
+
+- Home: new landing page. Hero is an interactive Express 2 (src/engine/vessel/HeroVessel.tsx): mouse drag / touch swipe turns the boat with inertia, hover tilts the view, idle drift, swell rocking; vertical swipe still scrolls on touch; static preview image fallback without WebGL. Below the hero: company stats and divisions (demonstration data).

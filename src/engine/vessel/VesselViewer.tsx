@@ -130,7 +130,7 @@ function rippleNormals(size = 128) {
 }
 
 /** Sea surface at y = 0. Fades out for exploded / isolated decks and when the camera dives below it. */
-function Sea({ night, exploded, isolated }: { night: boolean; exploded: boolean; isolated: boolean }) {
+export function Sea({ night, exploded, isolated }: { night: boolean; exploded: boolean; isolated: boolean }) {
   const normals = useMemo(() => rippleNormals(), [])
   useEffect(() => () => normals.dispose(), [normals])
   const mat = useRef<THREE.MeshStandardMaterial>(null)
