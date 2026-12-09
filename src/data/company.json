@@ -7,13 +7,53 @@
   "subheadline": "Integrated maritime solutions, from open waters to dry dock.",
   "disclaimer": "All company data is dummy content for demonstration purposes.",
   "stats": [
-    { "label": "Vessels", "value": 8 },
-    { "label": "Docking Facilities", "value": 3 },
-    { "label": "Shipyard Area (m²)", "value": 45000 },
-    { "label": "Professionals", "value": 250, "suffix": "+" }
+    {
+      "label": "Vessels",
+      "value": 8
+    },
+    {
+      "label": "Docking Facilities",
+      "value": 3
+    },
+    {
+      "label": "Shipyard Area (m²)",
+      "value": 45000
+    },
+    {
+      "label": "Professionals",
+      "value": 250,
+      "suffix": "+"
+    }
   ],
   "divisions": [
-    { "id": "shipping", "name": "HEXA Shipping", "services": ["Vessel Charter", "Offshore Marine Support", "Marine Transportation", "Fleet Management", "Logistics Support"] },
-    { "id": "shipyard", "name": "HEXA Shipyard", "services": ["Ship Docking", "Ship Repair", "Ship Maintenance", "Steel Fabrication", "Mechanical and Electrical Services", "Blasting and Painting"] }
-  ]
+    {
+      "id": "shipping",
+      "name": "HEXA Shipping",
+      "services": [
+        "Vessel Charter",
+        "Offshore Marine Support",
+        "Marine Transportation",
+        "Fleet Management",
+        "Logistics Support"
+      ]
+    },
+    {
+      "id": "shipyard",
+      "name": "HEXA Shipyard",
+      "services": [
+        "Ship Docking",
+        "Ship Repair",
+        "Ship Maintenance",
+        "Steel Fabrication",
+        "Mechanical and Electrical Services",
+        "Blasting and Painting"
+      ]
+    }
+  ],
+  "contact": {
+    "email": "info@hexa-marine.example",
+    "phone": "+62 31 000 0000",
+    "address": "Surabaya, Indonesia (demonstration address)",
+    "hours": "Mon–Fri, 08:00–17:00 WIB"
+  }
 }

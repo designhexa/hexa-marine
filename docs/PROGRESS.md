@@ -54,3 +54,5 @@ Express 2 passenger room (2026-12-08): per the side view, the passenger floor is
 - Express 2: Passenger Seating and Passenger Bench (with their fit-out) now belong to the DECK_01_MAIN layer, so they lift with the main deck when exploded; the floor height stays sunken (z 2.15). Fuel tank and lower stairs stay in D00.
 
 - Home: new landing page. Hero is an interactive Express 2 (src/engine/vessel/HeroVessel.tsx): mouse drag / touch swipe turns the boat with inertia, hover tilts the view, idle drift, swell rocking; vertical swipe still scrolls on touch; static preview image fallback without WebGL. Below the hero: company stats and divisions (demonstration data).
+
+- Home reworked into 3 scroll sections over a fixed sea-less Express 2 stage: hero = solid boat, company profile = wireframe, contact = see-through hull with lifted decks (interior). Boat sits beside the copy on wide screens and above it on phones. Contact details are demonstration data.
