@@ -134,14 +134,23 @@ function Boat({ drive, progress }: { drive: React.MutableRefObject<Drive>; progr
 }
 
 /** a round patch of water under the boat, with glowing rims */
-function SeaBase() {
+function SeaBase({ progress }: { progress: React.MutableRefObject<number> }) {
+  const group = useRef<THREE.Group>(null)
   const normals = useMemo(() => rippleNormals(128, 9), [])
   const mat = useRef<THREE.MeshStandardMaterial>(null)
   useEffect(() => () => normals.dispose(), [normals])
-  useFrame((_, dt) => { if (mat.current?.normalMap && !prefersReducedMotion()) mat.current.normalMap.offset.x += dt * 0.02 })
   const rims: [number, number, number][] = [[12.2, 12.5, 0.95], [12.5, 13.6, 0.1], [14.2, 14.3, 0.4], [16.4, 16.45, 0.18]]
+  const rimMats = useRef<(THREE.MeshBasicMaterial | null)[]>([])
+  useFrame((_, dt) => {
+    if (mat.current?.normalMap && !prefersReducedMotion()) mat.current.normalMap.offset.x += dt * 0.02
+    // the water base belongs to the hero only: gone by the time the wireframe takes over
+    const k = smooth(1 - progress.current * 1.6)
+    if (group.current) group.current.visible = k > 0.01
+    if (mat.current) mat.current.opacity = 0.62 * k
+    rims.forEach(([, , o], i) => { const m = rimMats.current[i]; if (m) m.opacity = o * k })
+  })
   return (
-    <group>
+    <group ref={group}>
       <mesh rotation-x={-Math.PI / 2} renderOrder={1}>
         <circleGeometry args={[12.3, 96]} />
         <meshStandardMaterial ref={mat} color="#0a5a94" roughness={0.2} metalness={0.2} normalMap={normals} normalScale={[0.5, 0.5]} envMapIntensity={0.9} transparent opacity={0.62} depthWrite={false} />
@@ -149,7 +158,7 @@ function SeaBase() {
       {rims.map(([a, b, o], i) => (
         <mesh key={i} rotation-x={-Math.PI / 2} position-y={0.01} renderOrder={2}>
           <ringGeometry args={[a, b, 128]} />
-          <meshBasicMaterial color="#3fd4ff" transparent opacity={o} depthWrite={false} toneMapped={false} blending={THREE.AdditiveBlending} />
+          <meshBasicMaterial ref={(m) => { rimMats.current[i] = m }} color="#3fd4ff" transparent opacity={o} depthWrite={false} toneMapped={false} blending={THREE.AdditiveBlending} />
         </mesh>
       ))}
     </group>
@@ -167,7 +176,7 @@ function Scene({ drive, progress }: { drive: React.MutableRefObject<Drive>; prog
         <Lightformer form="rect" intensity={1.5} position={[20, 4, 15]} scale={[30, 6, 1]} />
       </Environment>
       <Suspense fallback={null}><Boat drive={drive} progress={progress} /></Suspense>
-      <SeaBase />
+      <SeaBase progress={progress} />
     </>
   )
 }

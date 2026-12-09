@@ -60,3 +60,5 @@ Express 2 passenger room (2026-12-08): per the side view, the passenger floor is
 - General Arrangement now lives inside the Vessel Viewer: a MODEL 3D / GENERAL ARRANGEMENT switch at the top right of the viewer frame swaps between the 3D viewer and the GA drawing on the same page (3D state is kept). Nav entry removed; /general-arrangement/:id redirects to /vessel-viewer/:id?view=ga.
 
 - Home restyled after the supplied mockup: dusk sky, hills and glowing waves behind the hero (fade out on scroll), boat shown from the port side by default (eases back after a drag), round sea-water base with glowing rims, new nav (Home, Fleet, Vessel Viewer, Services, About Us, Contact, EN, search; mobile menu). EN switch and search are visual placeholders only (site is English-only, nothing to search yet). Mockup typo "BRAUGHT" kept as DRAUGHT.
+
+- Home polish: sea base fades out after the hero; smaller hero heading/copy and shorter sections on desktop; hill silhouette now runs down to the right edge; primary button reads "Explore Vessel".

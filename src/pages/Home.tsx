@@ -21,9 +21,9 @@ const Scenery = forwardRef<HTMLDivElement>(function Scenery(_, ref) {
       <div className="absolute right-[3%] top-[17%] h-[7%] w-[34%] rounded-full bg-gradient-to-r from-transparent via-[#ffb48a]/55 to-[#ff8f9c]/30 blur-2xl" />
       <div className="absolute right-[24%] top-[27%] h-[4%] w-[16%] rounded-full bg-gradient-to-r from-transparent via-[#ffc9a0]/45 to-transparent blur-xl" />
       <div className="absolute left-[35%] top-[22%] h-[4%] w-[12%] rounded-full bg-gradient-to-r from-transparent via-[#ffd7bd]/40 to-transparent blur-xl" />
-      <svg className="absolute inset-x-0" style={{ top: '24%', height: '17.2%' }} viewBox="0 0 1600 160" preserveAspectRatio="none">
+      <svg className="absolute inset-x-0" style={{ top: '24%', height: '17.2%' }} viewBox="0 0 1604 160" preserveAspectRatio="none">
         <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b4f86" /><stop offset="1" stopColor="#0f3563" /></linearGradient></defs>
-        <path fill="url(#hill)" d="M0 160V152H500C590 118 700 92 790 98C860 103 925 128 1000 142C1060 120 1150 92 1230 88C1320 82 1420 108 1500 98L1600 90V160Z" />
+        <path fill="url(#hill)" d="M0 160V152H500C590 118 700 92 790 98C860 103 925 128 1000 142C1060 120 1150 92 1230 88C1320 82 1420 98 1500 112C1550 121 1585 130 1604 136V160Z" />
       </svg>
       <svg className="absolute inset-x-0 bottom-0 h-[26%] w-full" viewBox="0 0 1600 220" preserveAspectRatio="none">
         <defs><linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3fd4ff" stopOpacity=".28" /><stop offset="1" stopColor="#0a4d86" stopOpacity="0" /></linearGradient></defs>
@@ -36,7 +36,7 @@ const Scenery = forwardRef<HTMLDivElement>(function Scenery(_, ref) {
   )
 })
 
-const col = 'pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end px-6 pb-14 pt-[52svh] md:justify-center md:px-16 md:py-24 md:pt-24'
+const col = 'pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end px-6 pb-14 pt-[52svh] md:min-h-[86svh] md:justify-center md:px-16 md:py-20 md:pt-24'
 
 export default function Home() {
   const [ready, setReady] = useState(false)
@@ -100,13 +100,13 @@ export default function Home() {
       <section ref={ref(0)} className={col}>
         <div className="md:w-[40%]">
           <p className="spec mb-5 flex items-center gap-3 tracking-[0.18em] text-steel"><span className="h-0.5 w-10 bg-cyan" />EXPRESS 2 <span className="text-steel/50">·</span> FAST CREW BOAT</p>
-          <h1 className="text-5xl font-extrabold leading-[1.08] md:text-7xl">Navigating<br />Excellence.<br />Engineering<br /><span className="text-cyan">Reliability.</span></h1>
-          <p className="mt-6 max-w-md text-base text-steel/85 md:text-lg">{company.subheadline}</p>
-          <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
-            <Link to="/vessel-viewer/express-2" className="flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-[#35e0d0] px-6 py-3 font-semibold text-ocean shadow-[0_0_24px_rgba(57,185,215,0.55)] hover:brightness-110"><Box size={18} />Explore Express 2 in 3D</Link>
+          <h1 className="text-5xl font-extrabold leading-[1.08] md:text-5xl lg:text-6xl">Navigating<br />Excellence.<br />Engineering<br /><span className="text-cyan">Reliability.</span></h1>
+          <p className="mt-5 max-w-md text-base text-steel/85 md:text-base">{company.subheadline}</p>
+          <div className="pointer-events-auto mt-6 flex flex-wrap gap-3">
+            <Link to="/vessel-viewer/express-2" className="flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan to-[#35e0d0] px-6 py-3 font-semibold text-ocean shadow-[0_0_24px_rgba(57,185,215,0.55)] hover:brightness-110"><Box size={18} />Explore Vessel</Link>
             <Link to="/fleet" className="glass flex items-center gap-2 rounded-full border-cyan/60 px-6 py-3 hover:border-cyan"><PlayCircle size={18} className="text-cyan" />View Fleet</Link>
           </div>
-          <dl className="mt-10 flex flex-wrap gap-y-4">
+          <dl className="mt-8 flex flex-wrap gap-y-4">
             {SPECS.map(([k, v, Icon], i) => (
               <div key={k} className={`pr-5 ${i ? 'border-l border-white/20 pl-5' : ''}`}><Icon size={20} className="mb-1.5 text-cyan" aria-hidden /><dt className="spec text-steel/60">{k}</dt><dd className="font-heading text-base font-bold md:text-lg">{v}</dd></div>
             ))}
