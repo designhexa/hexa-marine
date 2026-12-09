@@ -23,7 +23,7 @@ const Scenery = forwardRef<HTMLDivElement>(function Scenery(_, ref) {
       <div className="absolute left-[35%] top-[22%] h-[4%] w-[12%] rounded-full bg-gradient-to-r from-transparent via-[#ffd7bd]/40 to-transparent blur-xl" />
       <svg className="absolute inset-x-0" style={{ top: '24%', height: '17.2%' }} viewBox="0 0 1604 160" preserveAspectRatio="none">
         <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b4f86" /><stop offset="1" stopColor="#0f3563" /></linearGradient></defs>
-        <path fill="url(#hill)" d="M0 160V152H500C590 118 700 92 790 98C860 103 925 128 1000 142C1060 120 1150 92 1230 88C1320 82 1420 98 1500 112C1550 121 1585 130 1604 136V160Z" />
+        <path fill="url(#hill)" d="M0 160V152H500C590 118 700 92 790 98C860 103 925 128 1000 142C1060 120 1150 92 1230 88C1310 84 1390 100 1450 122C1510 144 1560 156 1604 160V160Z" />
       </svg>
       <svg className="absolute inset-x-0 bottom-0 h-[26%] w-full" viewBox="0 0 1600 220" preserveAspectRatio="none">
         <defs><linearGradient id="wv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3fd4ff" stopOpacity=".28" /><stop offset="1" stopColor="#0a4d86" stopOpacity="0" /></linearGradient></defs>
