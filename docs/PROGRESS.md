@@ -56,3 +56,5 @@ Express 2 passenger room (2026-12-08): per the side view, the passenger floor is
 - Home: new landing page. Hero is an interactive Express 2 (src/engine/vessel/HeroVessel.tsx): mouse drag / touch swipe turns the boat with inertia, hover tilts the view, idle drift, swell rocking; vertical swipe still scrolls on touch; static preview image fallback without WebGL. Below the hero: company stats and divisions (demonstration data).
 
 - Home reworked into 3 scroll sections over a fixed sea-less Express 2 stage: hero = solid boat, company profile = wireframe, contact = see-through hull with lifted decks (interior). Boat sits beside the copy on wide screens and above it on phones. Contact details are demonstration data.
+
+- General Arrangement now lives inside the Vessel Viewer: a MODEL 3D / GENERAL ARRANGEMENT switch at the top right of the viewer frame swaps between the 3D viewer and the GA drawing on the same page (3D state is kept). Nav entry removed; /general-arrangement/:id redirects to /vessel-viewer/:id?view=ga.

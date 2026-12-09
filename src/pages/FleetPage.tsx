@@ -20,7 +20,7 @@ export default function FleetPage() {
               {v.model && (
                 <div className="mt-auto flex gap-3 pt-4 text-sm">
                   <Link to={`/vessel-viewer/${v.id}`} className="bg-cyan px-4 py-2 font-semibold text-ocean hover:bg-white">Open 3D</Link>
-                  <Link to={`/general-arrangement/${v.id}`} className="border border-white/30 px-4 py-2 hover:border-cyan">GA drawing</Link>
+                  <Link to={`/vessel-viewer/${v.id}?view=ga`} className="border border-white/30 px-4 py-2 hover:border-cyan">GA drawing</Link>
                 </div>
               )}
             </div>

@@ -109,7 +109,7 @@ export default function Home() {
         </ul>
         <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
           <Link to="/vessel-viewer/express-2" className="bg-cyan px-6 py-3 font-semibold text-ocean hover:bg-white">Open deck-by-deck viewer</Link>
-          <Link to="/general-arrangement/express-2" className="glass px-6 py-3 hover:border-cyan">General Arrangement</Link>
+          <Link to="/vessel-viewer/express-2?view=ga" className="glass px-6 py-3 hover:border-cyan">General Arrangement</Link>
         </div>
         <p className="spec mt-10 text-steel/50">{company.disclaimer}</p>
       </section>
