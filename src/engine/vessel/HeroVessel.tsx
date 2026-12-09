@@ -108,7 +108,7 @@ function Boat({ drive, progress }: { drive: React.MutableRefObject<Drive>; progr
     camera.position.copy(cur)
     camera.lookAt(look)
     // park the boat beside the copy (desktop) or above it (phones): slide camera and target together, sideways / upwards
-    const sx = side ? along(p, [0.24, -0.24, 0.24]) : 0
+    const sx = side ? along(p, [0.2, -0.2, 0.2]) : 0
     const sy = side ? 0 : 0.2
     const vh = 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     camera.updateMatrix()

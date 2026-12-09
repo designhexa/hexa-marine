@@ -65,7 +65,7 @@ export default function Home() {
 
       <section ref={ref(0)} className={col}>
         <p className="spec mb-4 text-cyan">EXPRESS 2 · FAST CREW BOAT</p>
-        <h1 className="max-w-xl text-4xl font-extrabold leading-[0.95] md:text-6xl">Navigating Excellence.<br />Engineering Reliability.</h1>
+        <h1 className="max-w-xl text-4xl font-extrabold leading-[1.15] md:text-6xl">Navigating Excellence.<br />Engineering Reliability.</h1>
         <p className="mt-5 max-w-md text-base text-steel/85 md:text-lg">{company.subheadline}</p>
         <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
           <Link to="/vessel-viewer/express-2" className="bg-cyan px-6 py-3 font-semibold text-ocean hover:bg-white">Explore Express 2 in 3D</Link>
@@ -78,7 +78,7 @@ export default function Home() {
       </section>
 
       <section ref={ref(1)} className={`${col} md:items-end`}>
-        <div className="md:w-[46%]">
+        <div className="md:w-[40%]">
           <p className="spec mb-4 text-cyan">COMPANY PROFILE</p>
           <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">{company.legalName}</h2>
           <p className="mt-4 text-steel/85">Established {company.established} · {company.headquarters}. {company.subheadline}</p>
